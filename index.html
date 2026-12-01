@@ -3,244 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taverna 3D & Achados | Loja Oficial</title>
+  <title>Vitrine do Dinho | Taverna 3D & Achadinhos</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Lora', serif;
+      /* Textura procedural de tábuas de madeira escura de taverna */
+      background-color: #1c1008;
+      background-image: 
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 2px, transparent 2px, transparent 90px),
+        repeating-linear-gradient(0deg, rgba(255,190,120,0.03) 0px, rgba(255,190,120,0.03) 1px, transparent 1px, transparent 6px),
+        radial-gradient(circle at top center, #3b2110 0%, #160c05 100%);
+      background-attachment: fixed;
+    }
+
+    .fonte-taverna {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Estilo de Placa de Madeira Pendurada */
+    .placa-madeira {
+      background: linear-gradient(180deg, #4e2b14 0%, #361c0b 50%, #271306 100%);
+      border: 4px solid #1a0b03;
+      box-shadow: 
+        inset 0 2px 4px rgba(255, 196, 120, 0.25),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.8),
+        0 14px 25px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    /* Moldura estilo Pedra Talhada */
+    .moldura-pedra {
+      background-color: #2c2a29;
+      background-image: 
+        radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0),
+        radial-gradient(rgba(0,0,0,0.35) 1px, transparent 0),
+        linear-gradient(145deg, #3a3735 0%, #242221 50%, #1c1a19 100%);
+      background-size: 16px 16px, 24px 24px, 100% 100%;
+      background-position: 0 0, 8px 8px, 0 0;
+      border: 4px solid #4d4946;
+      border-top-color: #696460;
+      border-left-color: #5c5754;
+      border-right-color: #2e2b29;
+      border-bottom-color: #1f1d1c;
+      box-shadow: 
+        inset 0 0 12px rgba(0, 0, 0, 0.85),
+        0 10px 20px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Botão estilo Ferro/Couro */
+    .btn-tabua {
+      background: linear-gradient(180deg, #593318 0%, #3a1f0d 100%);
+      border: 2px solid #784824;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.6);
+    }
+    .btn-tabua:hover {
+      background: linear-gradient(180deg, #6e401f 0%, #472610 100%);
+    }
+    .btn-tabua-ativo {
+      background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+      border: 2px solid #fbbf24;
+      color: #fffbeb;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+  </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+<body class="text-amber-50 antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- Barra Superior de Loja -->
-  <nav class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="text-xl font-extrabold tracking-tight text-amber-400">⚔️ Taverna 3D</span>
-        <span class="text-xs bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full">Loja Oficial</span>
-      </div>
-      <a href="https://wa.me/5521971077122?text=Ol%C3%A1!%20Vim%20atrav%C3%A9s%20da%20vitrine%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" class="text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg transition">
-        Falar no WhatsApp
-      </a>
-    </div>
-  </nav>
-
-  <!-- Cabeçalho + Selos de Confiança -->
-  <header class="max-w-5xl mx-auto px-4 pt-8 pb-6 text-center">
-    <h1 class="text-2xl sm:text-3xl font-bold text-zinc-100">Peças Exclusivas em 3D & Achadinhos</h1>
-    <p class="text-zinc-400 mt-2 text-sm max-w-xl mx-auto">Miniaturas impressas em alta resistência, pintura artesanal e produtos selecionados.</p>
-    
-    <div class="flex flex-wrap justify-center gap-3 mt-4 text-xs text-zinc-400">
-      <span class="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">🛡️ Material PETG Resistente</span>
-      <span class="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">🎨 Acabamento Artesanal</span>
-      <span class="bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">⚡ Atendimento Direto</span>
-    </div>
-
-    <!-- Filtros -->
-    <div class="flex justify-center gap-2 mt-6">
-      <button onclick="filtrar('todos')" id="btn-todos" class="px-4 py-2 rounded-full text-sm font-medium bg-amber-500 text-zinc-950 transition">Todos</button>
-      <button onclick="filtrar('3d')" id="btn-3d" class="px-4 py-2 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">Impressões 3D</button>
-      <button onclick="filtrar('shopee')" id="btn-shopee" class="px-4 py-2 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">Achadinhos Shopee</button>
-    </div>
-  </header>
-
-  <!-- Grade de Produtos -->
-  <main class="max-w-5xl mx-auto px-4 pb-20">
-    <div id="grade-produtos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
-  </main>
-
-  <!-- Modal "Veja Mais" (Detalhes + Galeria) -->
-  <div id="modal-detalhes" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="fecharModalFora(event)">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
-      <div class="relative h-64 sm:h-72 bg-zinc-950">
-        <img id="modal-img" src="" alt="" class="w-full h-full object-contain">
-        <button onclick="fecharModal()" class="absolute top-3 right-3 bg-zinc-900/90 text-zinc-200 hover:text-white w-8 h-8 rounded-full flex items-center justify-center font-bold border border-zinc-700">✕</button>
-        
-        <!-- Setas da Galeria -->
-        <button id="modal-prev" onclick="mudarFotoModal(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-zinc-900/90 text-white w-9 h-9 rounded-full flex items-center justify-center border border-zinc-700">‹</button>
-        <button id="modal-next" onclick="mudarFotoModal(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-zinc-900/90 text-white w-9 h-9 rounded-full flex items-center justify-center border border-zinc-700">›</button>
-        <span id="modal-contador" class="hidden absolute bottom-3 right-3 text-xs bg-zinc-950/80 px-2.5 py-1 rounded-full text-zinc-300 border border-zinc-700">1 / 1</span>
+  <div>
+    <!-- Cabeçalho com Correntes e Placa de Madeira -->
+    <header class="max-w-4xl mx-auto px-4 pt-0 pb-6 text-center">
+      <!-- Correntes segurando a placa -->
+      <div class="flex justify-center gap-44 sm:gap-72">
+        <div class="w-2.5 h-8 bg-gradient-to-b from-zinc-900 via-zinc-600 to-zinc-800 border-x border-zinc-950 shadow-md"></div>
+        <div class="w-2.5 h-8 bg-gradient-to-b from-zinc-900 via-zinc-600 to-zinc-800 border-x border-zinc-950 shadow-md"></div>
       </div>
 
-      <div class="p-5">
-        <span id="modal-selo" class="text-xs font-semibold text-amber-400 uppercase tracking-wider"></span>
-        <h2 id="modal-titulo" class="text-xl font-bold text-zinc-100 mt-1"></h2>
-        <div id="modal-preco" class="mt-2"></div>
-        <p id="modal-descricao" class="text-sm text-zinc-300 mt-4 leading-relaxed whitespace-pre-line"></p>
-        
-        <div class="mt-6">
-          <a id="modal-btn-acao" href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-3 px-4 rounded-xl font-bold text-sm transition"></a>
-        </div>
+      <!-- Placa de Madeira -->
+      <div class="placa-madeira rounded-xl px-6 py-6 sm:px-12 sm:py-8 max-w-2xl mx-auto">
+        <!-- Pregos de ferro nos 4 cantos da placa -->
+        <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border-2 border-zinc-500 shadow-inner absolute top-3 left-3"></span>
+        <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border-2 border-zinc-500 shadow-inner absolute top-3 right-3"></span>
+        <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border-2 border-zinc-500 shadow-inner absolute bottom-3 left-3"></span>
+        <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border-2 border-zinc-500 shadow-inner absolute bottom-3 right-3"></span>
+
+        <div class="text-xs uppercase tracking-[0.25em] text-amber-400/80 mb-1 fonte-taverna">⚔️ Bem-vindo à Taverna ⚔️</div>
+        <h1 class="fonte-taverna text-3xl sm:text-5xl font-black tracking-wide text-amber-300 drop-shadow-[0_3px_3px_rgba(0,0,0,0.95)]">
+          Vitrine do Dinho
+        </h1>
+        <p class="text-amber-100/85 mt-2 text-sm sm:text-base italic">
+          Relíquias forjadas em Impressão 3D & Achadinhos da Shopee
+        </p>
       </div>
-    </div>
-  </div>
 
-  <!-- Rodapé -->
-  <footer class="border-t border-zinc-900 py-8 text-center text-xs text-zinc-500">
-    <p>Taverna 3D & Achados • Rio de Janeiro, RJ</p>
-    <p class="mt-1">Pedidos personalizados e encomendas via WhatsApp</p>
-  </footer>
-
-  <script>
-    const MEU_WHATSAPP = "5521971077122";
-
-    // COLOQUE QUANTAS FOTOS QUISER DENTRO DE imagens: ["foto1.jpg", "foto2.jpg"]
-    const produtos = [
-      {
-        categoria: "3d",
-        nome: "Miniatura Anão Guerreiro com Urso",
-        precoAntigo: "R$ 89,90",
-        preco: "R$ 75,00",
-        imagens: [
-          "IMG-20261118-WA0016.jpg"
-          // Adicione as outras fotos aqui separadas por vírgula, ex: , "foto2.jpg"
-        ],
-        descricao: "• Material: Filamento PETG de alta durabilidade (resistente a calor e quedas)\n• Acabamento: Pintura manual artesanal com efeito dourado metálico\n• Ideal para mesas de RPG (D&D, Tormenta20) ou decoração gamer\n• Produção própria sob encomenda.",
-        link: ""
-      },
-      {
-        categoria: "3d",
-        nome: "Chaveiro Personalizado em PETG",
-        precoAntigo: "",
-        preco: "R$ 15,00",
-        imagens: ["https://images.unsplash.com/photo-1631541909061-71e349d1f203?w=500&q=80"],
-        descricao: "• Chaveiro impresso em 3D com material PETG resistente\n• Personalizável com nomes, símbolos ou temas geek\n• Consulte cores disponíveis no WhatsApp.",
-        link: ""
-      },
-      {
-        categoria: "shopee",
-        nome: "Organizador de Cabos Magnético",
-        precoAntigo: "",
-        preco: "R$ 19,90",
-        imagens: ["https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&q=80"],
-        descricao: "• Mantém cabos de carregador e USB organizados na mesa\n• Fixação adesiva forte sem danificar móveis\n• Compra segura diretamente pelo link oficial da Shopee.",
-        link: "https://shopee.com.br"
-      }
-    ];
-
-    let produtoAtual = null;
-    let fotoAtualIndex = 0;
-
-    function renderizar(filtro = 'todos') {
-      const grade = document.getElementById('grade-produtos');
-      grade.innerHTML = '';
-
-      produtos.forEach((item, index) => {
-        if (filtro !== 'todos' && item.categoria !== filtro) return;
-
-        const isShopee = item.categoria === 'shopee';
-        const mensagemZap = `Olá! Vim através da vitrine e tenho interesse na peça 3D: ${item.nome} (${item.preco})`;
-        const urlDestino = item.link 
-          ? item.link 
-          : `https://wa.me/${MEU_WHATSAPP}?text=${encodeURIComponent(mensagemZap)}`;
-        
-        const textoBotao = isShopee ? 'Ver na Shopee' : 'Encomendar no WhatsApp';
-        const corBotao = isShopee ? 'bg-orange-600 hover:bg-orange-500 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white';
-        const selo = isShopee ? 'Achadinho Shopee' : 'Impressão 3D';
-        
-        const blocoPreco = item.precoAntigo
-          ? `<div class="mt-2">
-               <span class="text-xs text-zinc-500 line-through block">De ${item.precoAntigo}</span>
-               <span class="text-emerald-400 font-bold text-xl">Por ${item.preco}</span>
-             </div>`
-          : `<p class="text-amber-400 font-bold text-xl mt-2">${item.preco}</p>`;
-
-        const seloPromo = item.precoAntigo
-          ? `<span class="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white shadow">PROMO</span>`
-          : '';
-
-        const badgeFotos = item.imagens.length > 1
-          ? `<span class="absolute bottom-2 right-2 text-xs bg-zinc-950/80 text-zinc-200 px-2 py-0.5 rounded-md border border-zinc-700">📷 +${item.imagens.length - 1} fotos</span>`
-          : '';
-
-        grade.innerHTML += `
-          <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-            <div>
-              <div onclick="abrirModal(${index})" class="relative h-52 bg-zinc-800 cursor-pointer group">
-                <img src="${item.imagens[0]}" alt="${item.nome}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                <span class="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-950/80 text-amber-400 border border-zinc-700">${selo}</span>
-                ${seloPromo}
-                ${badgeFotos}
-              </div>
-              <div class="p-4">
-                <h2 class="font-semibold text-lg text-zinc-100 leading-snug">${item.nome}</h2>
-                ${blocoPreco}
-              </div>
-            </div>
-            <div class="p-4 pt-0 flex flex-col gap-2">
-              <button onclick="abrirModal(${index})" class="w-full text-center py-2 px-4 rounded-xl font-medium text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition">
-                Veja mais detalhes
-              </button>
-              <a href="${urlDestino}" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-4 rounded-xl font-semibold text-sm transition ${corBotao}">
-                ${textoBotao}
-              </a>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function abrirModal(index) {
-      produtoAtual = produtos[index];
-      fotoAtualIndex = 0;
-
-      const isShopee = produtoAtual.categoria === 'shopee';
-      const mensagemZap = `Olá! Vim através da vitrine e tenho interesse na peça 3D: ${produtoAtual.nome} (${produtoAtual.preco})`;
-      const urlDestino = produtoAtual.link 
-        ? produtoAtual.link 
-        : `https://wa.me/${MEU_WHATSAPP}?text=${encodeURIComponent(mensagemZap)}`;
-
-      document.getElementById('modal-selo').textContent = isShopee ? 'Achadinho Shopee' : 'Impressão 3D Exclusiva';
-      document.getElementById('modal-titulo').textContent = produtoAtual.nome;
-      document.getElementById('modal-descricao').textContent = produtoAtual.descricao;
-      
-      document.getElementById('modal-preco').innerHTML = produtoAtual.precoAntigo
-        ? `<span class="text-xs text-zinc-500 line-through mr-2">De ${produtoAtual.precoAntigo}</span><span class="text-emerald-400 font-bold text-2xl">Por ${produtoAtual.preco}</span>`
-        : `<span class="text-amber-400 font-bold text-2xl">${produtoAtual.preco}</span>`;
-
-      const btnAcao = document.getElementById('modal-btn-acao');
-      btnAcao.href = urlDestino;
-      btnAcao.textContent = isShopee ? 'Comprar na Shopee' : 'Encomendar no WhatsApp';
-      btnAcao.className = `block w-full text-center py-3 px-4 rounded-xl font-bold text-sm transition ${isShopee ? 'bg-orange-600 hover:bg-orange-500 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'}`;
-
-      atualizarGaleriaModal();
-      document.getElementById('modal-detalhes').classList.remove('hidden');
-    }
-
-    function atualizarGaleriaModal() {
-      const total = produtoAtual.imagens.length;
-      document.getElementById('modal-img').src = produtoAtual.imagens[fotoAtualIndex];
-      
-      const temVarias = total > 1;
-      document.getElementById('modal-prev').classList.toggle('hidden', !temVarias);
-      document.getElementById('modal-next').classList.toggle('hidden', !temVarias);
-      
-      const contador = document.getElementById('modal-contador');
-      contador.classList.toggle('hidden', !temVarias);
-      contador.textContent = `${fotoAtualIndex + 1} / ${total}`;
-    }
-
-    function mudarFotoModal(direcao) {
-      const total = produtoAtual.imagens.length;
-      fotoAtualIndex = (fotoAtualIndex + direcao + total) % total;
-      atualizarGaleriaModal();
-    }
-
-    function fecharModal() {
-      document.getElementById('modal-detalhes').classList.add('hidden');
-    }
-
-    function fecharModalFora(e) {
-      if (e.target.id === 'modal-detalhes') fecharModal();
-    }
-
-    function filtrar(categoria) {
-      ['todos', 'shopee', '3d'].forEach(cat => {
-        const btn = document.getElementById(`btn-${cat}`);
-        btn.className = cat === categoria 
-          ? 'px-4 py-2 rounded-full text-sm font-medium bg-amber-500 text-zinc-950 transition'
-          : 'px-4 py-2 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition';
-      });
-      renderizar(categoria);
-    }
-
-    renderizar();
-  </script>
-</body>
-</html>
+      <!-- Botões de Filtro -->
+      <div class="flex flex-wrap justify-center gap-3 mt-7">
+        <button onclick="filtrar('todos')" id="btn-todos" class="fonte-taverna px-5 py-2 rounded-lg text-xs sm:text-sm font-bold tracking-wider btn-tabua-ativo transition">Todos os Itens</button>
+        <button onclick="filtrar('3d')" id="btn-3d" class="fonte-taverna px-5 py-2 rounded-lg text-xs sm:text-sm font-bold tracking-wider text-amber-200 btn-tabua transition">Forja 3D</button>
+        <button onclick="filtrar('shopee')" id="btn-shopee" class="fonte-taverna px-5 py-2 rounded-lg text-xs sm:text
