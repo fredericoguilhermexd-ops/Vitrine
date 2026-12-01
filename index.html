@@ -7,32 +7,59 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    body{font-family:'Lora',serif;background:#1c1008 repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 2px,transparent 2px,transparent 85px)}
+    body{
+      font-family:'Lora',serif;
+      background-color:#261409;
+      background-image:
+        repeating-linear-gradient(90deg,#120803 0,#120803 3px,rgba(255,190,130,.08) 3px,rgba(255,190,130,.08) 5px,transparent 5px,transparent 95px),
+        repeating-linear-gradient(90deg,transparent 0,transparent 14px,rgba(0,0,0,.18) 15px,transparent 17px,transparent 38px,rgba(255,180,110,.04) 39px,transparent 41px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.015 .18' numOctaves='3' seed='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='.24'/%3E%3C/svg%3E"),
+        radial-gradient(circle at top,#3d2110,#160b04);
+    }
     .taverna{font-family:'Cinzel',serif}
-    .placa{background:linear-gradient(180deg,#4e2b14,#271306);border:4px solid #1a0b03;box-shadow:0 12px 24px rgba(0,0,0,.85)}
-    .pedra{background:linear-gradient(145deg,#3a3735,#1c1a19);border:4px solid #5c5754;border-right-color:#262422;border-bottom-color:#1a1817;box-shadow:0 10px 20px rgba(0,0,0,.75)}
+    .placa{
+      background-color:#4a2812;
+      background-image:
+        repeating-linear-gradient(180deg,transparent 0,transparent 46px,#1a0b03 46px,#1a0b03 49px,rgba(255,200,140,.14) 49px,rgba(255,200,140,.14) 51px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.16 .02' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.28'/%3E%3C/svg%3E"),
+        linear-gradient(180deg,#5c3317,#2b1507);
+      border:5px solid #1a0b03;
+      box-shadow:inset 0 2px 3px rgba(255,210,160,.25),inset 0 -4px 8px rgba(0,0,0,.85),0 14px 28px rgba(0,0,0,.9);
+    }
+    .pedra{
+      background-color:#3b3835;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='turbulence' baseFrequency='.09' numOctaves='4' seed='9'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23c4beb8' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.22'/%3E%3C/svg%3E"),
+        linear-gradient(145deg,#4d4945 0%,#302d2b 55%,#1f1d1c 100%);
+      border:6px solid #57524e;
+      border-top-color:#7d7772;
+      border-left-color:#6b6661;
+      border-right-color:#292624;
+      border-bottom-color:#1c1a19;
+      box-shadow:inset 0 0 0 2px #24211f,inset 0 0 14px rgba(0,0,0,.85),0 12px 24px rgba(0,0,0,.85);
+    }
   </style>
 </head>
 <body class="text-amber-50 min-h-screen flex flex-col justify-between">
   <div>
     <header class="max-w-4xl mx-auto px-4 pb-6 text-center">
       <div class="flex justify-center gap-40 sm:gap-72">
-        <div class="w-2.5 h-7 bg-zinc-700 border-x border-zinc-950"></div>
-        <div class="w-2.5 h-7 bg-zinc-700 border-x border-zinc-950"></div>
+        <div class="w-2.5 h-7 bg-gradient-to-b from-zinc-900 via-zinc-500 to-zinc-800 border-x border-zinc-950"></div>
+        <div class="w-2.5 h-7 bg-gradient-to-b from-zinc-900 via-zinc-500 to-zinc-800 border-x border-zinc-950"></div>
       </div>
       <div class="placa rounded-xl px-6 py-6 max-w-2xl mx-auto relative">
-        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 absolute top-3 left-3"></span>
-        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 absolute top-3 right-3"></span>
-        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 absolute bottom-3 left-3"></span>
-        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 absolute bottom-3 right-3"></span>
-        <p class="taverna text-xs tracking-widest text-amber-400">⚔️ BEM-VINDO À TAVERNA ⚔️</p>
-        <h1 class="taverna text-3xl sm:text-5xl font-black text-amber-300 mt-1">Vitrine do Dinho</h1>
-        <p class="text-amber-100/80 text-sm mt-2">Relíquias forjadas em Impressão 3D & Achadinhos da Shopee</p>
+        <span class="w-3.5 h-3.5 rounded-full bg-zinc-700 border-2 border-zinc-400 shadow absolute top-3 left-3"></span>
+        <span class="w-3.5 h-3.5 rounded-full bg-zinc-700 border-2 border-zinc-400 shadow absolute top-3 right-3"></span>
+        <span class="w-3.5 h-3.5 rounded-full bg-zinc-700 border-2 border-zinc-400 shadow absolute bottom-3 left-3"></span>
+        <span class="w-3.5 h-3.5 rounded-full bg-zinc-700 border-2 border-zinc-400 shadow absolute bottom-3 right-3"></span>
+        <p class="taverna text-xs tracking-widest text-amber-300 drop-shadow">⚔️ BEM-VINDO À TAVERNA ⚔️</p>
+        <h1 class="taverna text-3xl sm:text-5xl font-black text-amber-300 mt-1 drop-shadow-[0_3px_2px_rgba(0,0,0,.95)]">Vitrine do Dinho</h1>
+        <p class="text-amber-100/90 text-sm mt-2 drop-shadow">Relíquias forjadas em Impressão 3D & Achadinhos da Shopee</p>
       </div>
       <div class="flex flex-wrap justify-center gap-2 mt-6">
-        <button type="button" onclick="filtrar('todos')" id="btn-todos" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300">Todos</button>
-        <button type="button" onclick="filtrar('3d')" id="btn-3d" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800">Forja 3D</button>
-        <button type="button" onclick="filtrar('shopee')" id="btn-shopee" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800">Achadinhos Shopee</button>
+        <button type="button" onclick="filtrar('todos')" id="btn-todos" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300 shadow">Todos</button>
+        <button type="button" onclick="filtrar('3d')" id="btn-3d" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow">Forja 3D</button>
+        <button type="button" onclick="filtrar('shopee')" id="btn-shopee" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow">Achadinhos Shopee</button>
       </div>
     </header>
     <main class="max-w-5xl mx-auto px-4 pb-16">
@@ -58,8 +85,8 @@
     </div>
   </div>
 
-  <footer class="placa border-x-0 border-b-0 py-4 text-center text-xs text-amber-200/75">
-    <p class="taverna text-amber-400 font-bold">Taverna do Dinho • Rio de Janeiro</p>
+  <footer class="placa border-x-0 border-b-0 py-4 text-center text-xs text-amber-200/85">
+    <p class="taverna text-amber-300 font-bold">Taverna do Dinho • Rio de Janeiro</p>
   </footer>
 
   <script>
@@ -106,7 +133,7 @@
       });
     }
     function filtrar(c){
-      ["todos","3d","shopee"].forEach(k=>document.getElementById("btn-"+k).className=k===c?"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300":"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800");
+      ["todos","3d","shopee"].forEach(k=>document.getElementById("btn-"+k).className=k===c?"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300 shadow":"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow");
       render(c);
     }
     function abrir(x){
