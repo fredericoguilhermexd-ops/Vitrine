@@ -54,7 +54,7 @@
         <span class="w-3.5 h-3.5 rounded-full bg-zinc-700 border-2 border-zinc-400 shadow absolute bottom-3 right-3"></span>
         <p class="taverna text-xs tracking-widest text-amber-300 drop-shadow">⚔️ BEM-VINDO À TAVERNA ⚔️</p>
         <h1 class="taverna text-3xl sm:text-5xl font-black text-amber-300 mt-1 drop-shadow-[0_3px_2px_rgba(0,0,0,.95)]">Vitrine do Dinho</h1>
-        <p class="text-amber-100/90 text-sm mt-2 drop-shadow">Relíquias forjadas em Impressão 3D & Achadinhos da Shopee</p>
+        <p class="text-amber-100/90 text-sm mt-2 drop-shadow">Relíquias forjadas em Impressão 3D • Envio para todo o Brasil</p>
       </div>
       <div class="flex flex-wrap justify-center gap-2 mt-6">
         <button type="button" onclick="filtrar('todos')" id="btn-todos" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300 shadow">Todos</button>
@@ -67,9 +67,10 @@
     </main>
   </div>
 
-  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4" onclick="if(event.target===this)fechar()">
-    <div class="pedra rounded-xl max-w-lg w-full overflow-hidden">
-      <div class="relative h-64 bg-zinc-950 border-b-4 border-stone-700">
+  <!-- Modal com Opções de Entrega e Cálculo de CEP -->
+  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this)fechar()">
+    <div class="pedra rounded-xl max-w-lg w-full overflow-hidden my-auto">
+      <div class="relative h-60 bg-zinc-950 border-b-4 border-stone-700">
         <img id="m-img" src="" class="w-full h-full object-contain">
         <button type="button" onclick="fechar()" class="absolute top-3 right-3 bg-stone-900 text-amber-200 w-9 h-9 rounded-lg font-bold border border-stone-600">✕</button>
         <button type="button" id="m-prev" onclick="foto(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-stone-900 text-amber-300 w-9 h-9 rounded-lg border border-stone-600 font-bold">‹</button>
@@ -78,15 +79,30 @@
       </div>
       <div class="p-5">
         <h2 id="m-tit" class="taverna text-xl font-bold text-amber-50"></h2>
-        <div id="m-pre" class="mt-2"></div>
+        <div id="m-pre" class="mt-1"></div>
         <p id="m-desc" class="text-sm text-stone-200 mt-3 whitespace-pre-line bg-stone-950/60 p-3 rounded border border-stone-700"></p>
+
+        <!-- Bloco de Frete / Entrega (só para peças 3D) -->
+        <div id="box-frete" class="mt-3 bg-stone-950/75 p-3.5 rounded-lg border border-stone-700">
+          <p class="taverna text-xs font-bold text-amber-300 mb-2">📦 Como deseja receber?</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="opt-local" onclick="setEntrega('local')" class="py-2 px-2 rounded text-xs font-bold border border-amber-400 bg-amber-700 text-white">🤝 Rio / Retirada</button>
+            <button type="button" id="opt-correios" onclick="setEntrega('correios')" class="py-2 px-2 rounded text-xs font-bold border border-stone-600 bg-stone-800 text-stone-300">🚚 Enviar p/ Longe</button>
+          </div>
+          <div id="area-cep" class="hidden mt-3">
+            <label class="block text-xs text-stone-300 mb-1">Digite seu CEP para cotarmos o frete:</label>
+            <input type="text" id="input-cep" maxlength="9" oninput="atualizarLinkModal()" placeholder="Ex: 01001-000" class="w-full px-3 py-2 rounded bg-stone-900 border border-stone-600 text-amber-100 text-sm focus:outline-none focus:border-amber-400">
+            <p class="text-[11px] text-stone-400 mt-1">Enviamos bem embalado via Correios/Transportadora para todo o Brasil.</p>
+          </div>
+        </div>
+
         <a id="m-btn" href="#" target="_blank" class="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2"></a>
       </div>
     </div>
   </div>
 
   <footer class="placa border-x-0 border-b-0 py-4 text-center text-xs text-amber-200/85">
-    <p class="taverna text-amber-300 font-bold">Taverna do Dinho • Rio de Janeiro</p>
+    <p class="taverna text-amber-300 font-bold">Taverna do Dinho • Rio de Janeiro • Envio Nacional</p>
   </footer>
 
   <script>
@@ -120,8 +136,12 @@
         link:"https://shopee.com.br"
       }
     ];
-    let sel=null,idxF=0;
-    function zapUrl(i){return i.link||"https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim através da vitrine e tenho interesse em: "+i.nome+" ("+i.por+")")}
+    let sel=null,idxF=0,modoEntrega="local";
+
+    function zapUrl(i,extra=""){
+      return i.link||"https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim através da vitrine e tenho interesse em: "+i.nome+" ("+i.por+")"+extra);
+    }
+
     function render(f){
       const g=document.getElementById("grade");g.innerHTML="";
       itens.forEach((i,x)=>{
@@ -129,22 +149,54 @@
         const sh=i.cat==="shopee";
         const pr=i.de?'<span class="text-xs text-stone-400 line-through block">De '+i.de+'</span><span class="text-emerald-400 font-bold text-xl">Por '+i.por+'</span>':'<span class="text-amber-400 font-bold text-xl">'+i.por+'</span>';
         const fotosTag=i.imgs.length>1?'<span class="absolute bottom-2 right-2 text-xs bg-stone-950/90 text-amber-200 px-2 py-0.5 rounded border border-stone-600">📷 +'+ (i.imgs.length-1) +'</span>':'';
-        g.innerHTML+='<div class="pedra rounded-xl overflow-hidden flex flex-col justify-between"><div><div onclick="abrir('+x+')" class="relative h-52 bg-stone-950 border-b-4 border-stone-700 cursor-pointer"><img src="'+i.imgs[0]+'" class="w-full h-full object-cover"><span class="taverna absolute top-3 left-3 text-xs font-bold px-2 py-1 rounded bg-stone-950/90 text-amber-300 border border-stone-600">'+(sh?"Shopee":"Forja 3D")+'</span>'+(i.de?'<span class="taverna absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded bg-emerald-700 border border-emerald-400">OFERTA</span>':'')+fotosTag+'</div><div class="p-4"><h2 class="taverna font-bold text-lg text-amber-50">'+i.nome+'</h2><div class="mt-2 bg-stone-950/60 px-3 py-2 rounded border border-stone-700">'+pr+'</div></div></div><div class="p-4 pt-0 flex flex-col gap-2"><button type="button" onclick="abrir('+x+')" class="taverna w-full py-2 rounded-lg font-bold text-xs bg-stone-800 text-amber-200 border-2 border-stone-600">🔍 Veja mais</button><a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 '+(sh?"bg-orange-700 border-orange-400":"bg-emerald-700 border-emerald-400")+'">'+(sh?"Ver na Shopee":"Encomendar no WhatsApp")+'</a></div></div>';
+        g.innerHTML+='<div class="pedra rounded-xl overflow-hidden flex flex-col justify-between"><div><div onclick="abrir('+x+')" class="relative h-52 bg-stone-950 border-b-4 border-stone-700 cursor-pointer"><img src="'+i.imgs[0]+'" class="w-full h-full object-cover"><span class="taverna absolute top-3 left-3 text-xs font-bold px-2 py-1 rounded bg-stone-950/90 text-amber-300 border border-stone-600">'+(sh?"Shopee":"Forja 3D")+'</span>'+(i.de?'<span class="taverna absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded bg-emerald-700 border border-emerald-400">OFERTA</span>':'')+fotosTag+'</div><div class="p-4"><h2 class="taverna font-bold text-lg text-amber-50">'+i.nome+'</h2><div class="mt-2 bg-stone-950/60 px-3 py-2 rounded border border-stone-700">'+pr+'</div></div></div><div class="p-4 pt-0 flex flex-col gap-2"><button type="button" onclick="abrir('+x+')" class="taverna w-full py-2 rounded-lg font-bold text-xs bg-stone-800 text-amber-200 border-2 border-stone-600">🔍 Veja mais / Calcular Frete</button><a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 '+(sh?"bg-orange-700 border-orange-400":"bg-emerald-700 border-emerald-400")+'">'+(sh?"Ver na Shopee":"Encomendar no WhatsApp")+'</a></div></div>';
       });
     }
+
     function filtrar(c){
       ["todos","3d","shopee"].forEach(k=>document.getElementById("btn-"+k).className=k===c?"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300 shadow":"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow");
       render(c);
     }
+
     function abrir(x){
       sel=itens[x];idxF=0;const sh=sel.cat==="shopee";
       document.getElementById("m-tit").textContent=sel.nome;
       document.getElementById("m-desc").textContent=sel.desc;
       document.getElementById("m-pre").innerHTML=sel.de?'<span class="text-xs text-stone-400 line-through mr-2">De '+sel.de+'</span><span class="text-emerald-400 font-bold text-2xl">Por '+sel.por+'</span>':'<span class="text-amber-400 font-bold text-2xl">'+sel.por+'</span>';
-      const b=document.getElementById("m-btn");b.href=zapUrl(sel);b.textContent=sh?"Comprar na Shopee":"Encomendar no WhatsApp";
-      b.className="taverna block w-full text-center py-3 rounded-lg font-bold text-sm mt-4 text-white border-2 "+(sh?"bg-orange-700 border-orange-400":"bg-emerald-700 border-emerald-400");
-      verFoto();document.getElementById("modal").classList.remove("hidden");
+      document.getElementById("box-frete").classList.toggle("hidden",sh);
+      document.getElementById("input-cep").value="";
+      setEntrega("local");
+      verFoto();
+      document.getElementById("modal").classList.remove("hidden");
     }
+
+    function setEntrega(tipo){
+      modoEntrega=tipo;
+      const isC=tipo==="correios";
+      document.getElementById("opt-local").className=isC?"py-2 px-2 rounded text-xs font-bold border border-stone-600 bg-stone-800 text-stone-300":"py-2 px-2 rounded text-xs font-bold border border-amber-400 bg-amber-700 text-white";
+      document.getElementById("opt-correios").className=isC?"py-2 px-2 rounded text-xs font-bold border border-amber-400 bg-amber-700 text-white":"py-2 px-2 rounded text-xs font-bold border border-stone-600 bg-stone-800 text-stone-300";
+      document.getElementById("area-cep").classList.toggle("hidden",!isC);
+      atualizarLinkModal();
+    }
+
+    function atualizarLinkModal(){
+      const sh=sel.cat==="shopee";
+      const b=document.getElementById("m-btn");
+      if(sh){
+        b.href=sel.link;
+        b.textContent="Comprar na Shopee";
+        b.className="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 bg-orange-700 border-orange-400";
+        return;
+      }
+      const cep=document.getElementById("input-cep").value.trim();
+      const extra=modoEntrega==="correios"
+        ?(cep?" | Entrega: Envio para o CEP "+cep:" | Entrega: Preciso cotar frete para envio")
+        :" | Entrega: Retirada / Rio de Janeiro";
+      b.href=zapUrl(sel,extra);
+      b.textContent=modoEntrega==="correios"?"Cotar Frete e Pedir no WhatsApp":"Encomendar no WhatsApp";
+      b.className="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 bg-emerald-700 border-emerald-400";
+    }
+
     function verFoto(){
       const t=sel.imgs.length;document.getElementById("m-img").src=sel.imgs[idxF];
       document.getElementById("m-prev").classList.toggle("hidden",t<=1);
