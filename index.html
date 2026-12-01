@@ -62,6 +62,19 @@
         <button type="button" onclick="filtrar('shopee')" id="btn-shopee" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow">Achadinhos Shopee</button>
       </div>
     </header>
+
+    <!-- Banner de Destaque / Afiliado -->
+    <section class="max-w-5xl mx-auto px-4 mb-6">
+      <a id="banner-link" href="#" target="_blank" class="placa rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 hover:brightness-110 transition relative">
+        <span id="banner-tag" class="taverna text-[10px] tracking-wider uppercase px-2 py-0.5 rounded bg-amber-600 text-white border border-amber-300 font-bold"></span>
+        <div class="text-center sm:text-left flex-1">
+          <p id="banner-tit" class="taverna text-sm sm:text-base font-bold text-amber-200"></p>
+          <p id="banner-sub" class="text-xs text-amber-100/85 mt-0.5"></p>
+        </div>
+        <span id="banner-btn" class="taverna text-xs font-bold px-4 py-2 rounded-lg bg-orange-700 text-white border-2 border-orange-400 whitespace-nowrap"></span>
+      </a>
+    </section>
+
     <main class="max-w-5xl mx-auto px-4 pb-16">
       <div id="grade" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
     </main>
@@ -108,6 +121,16 @@
 
   <script>
     const ZAP="5521971077122";
+
+    /* Edite aqui o banner de destaque / propaganda */
+    const BANNER={
+      tag:"🔥 Destaque da Taverna",
+      titulo:"Console Retrô R36S com milhares de clássicos no bolso!",
+      subtitulo:"Clique para conferir o preço promocional e cupons ativos na Shopee.",
+      botao:"Conferir Oferta",
+      link:"https://s.shopee.com.br/5qAAxjwgQK"
+    };
+
     const itens=[
       {
         cat:"3d",
@@ -165,6 +188,12 @@
       }
     ];
     let sel=null,idxF=0,modoEntrega="local";
+
+    document.getElementById("banner-tag").textContent=BANNER.tag;
+    document.getElementById("banner-tit").textContent=BANNER.titulo;
+    document.getElementById("banner-sub").textContent=BANNER.subtitulo;
+    document.getElementById("banner-btn").textContent=BANNER.botao;
+    document.getElementById("banner-link").href=BANNER.link;
 
     function zapUrl(i,extra=""){
       return i.link||"https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim através da vitrine e tenho interesse em: "+i.nome+" ("+i.por+")"+extra);
