@@ -1,3 +1,5 @@
+Pronto! Já coloquei o seu número (5521971077122), a promoção De R$ 89,90 Por R$ 75,00 na miniatura com a sua foto IMG-20261118-WA0016.jpg e a mensagem automática começando com "Olá! Vim através da vitrine..." para você identificar na hora de onde veio o cliente.
+Copie todo o código abaixo, abra o arquivo index.html no seu repositório Vitrine, toque no ícone do lápis (Edit), apague o código antigo, cole este e toque em Commit changes:
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -27,52 +29,58 @@
   </main>
 
   <script>
-    // 1. COLOQUE SEU WHATSAPP AQUI (DDD + Número, ex: 5521999999999)
-    const MEU_WHATSAPP = "5521999999999";
+    // Seu WhatsApp configurado
+    const MEU_WHATSAPP = "5521971077122";
 
-    // 2. EDITE SEUS PRODUTOS AQUI (3 Shopee + 3 Impressões 3D)
+    // Lista de produtos
     const produtos = [
       {
-        categoria: "shopee",
-        nome: "Organizador de Cabos Magnético",
-        preco: "R$ 19,90",
-        imagem: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&q=80",
-        link: "https://shopee.com.br" // Cole seu link de afiliado Shopee aqui
-      },
-      {
-        categoria: "shopee",
-        nome: "Mini Aspirador Portátil USB",
-        preco: "R$ 34,90",
-        imagem: "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=500&q=80",
-        link: "https://shopee.com.br" // Cole seu link de afiliado Shopee aqui
-      },
-      {
-        categoria: "shopee",
-        nome: "Fita LED RGB Inteligente 5m",
-        preco: "R$ 29,90",
-        imagem: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&q=80",
-        link: "https://shopee.com.br" // Cole seu link de afiliado Shopee aqui
+        categoria: "3d",
+        nome: "Miniatura Anão Guerreiro com Urso (PETG Pintado à Mão)",
+        precoAntigo: "R$ 89,90",
+        preco: "R$ 75,00",
+        imagem: "IMG-20261118-WA0016.jpg",
+        link: ""
       },
       {
         categoria: "3d",
         nome: "Chaveiro Personalizado em PETG",
+        precoAntigo: "",
         preco: "R$ 15,00",
         imagem: "https://images.unsplash.com/photo-1631541909061-71e349d1f203?w=500&q=80",
-        link: "" // Deixe vazio para abrir direto no seu WhatsApp
-      },
-      {
-        categoria: "3d",
-        nome: "Miniatura RPG Pintada à Mão",
-        preco: "R$ 45,00",
-        imagem: "https://images.unsplash.com/photo-1615672968435-75ade4d42402?w=500&q=80",
-        link: "" // Deixe vazio para abrir direto no seu WhatsApp
+        link: ""
       },
       {
         categoria: "3d",
         nome: "Suporte Articulado de Mesa",
+        precoAntigo: "",
         preco: "R$ 35,00",
         imagem: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=500&q=80",
-        link: "" // Deixe vazio para abrir direto no seu WhatsApp
+        link: ""
+      },
+      {
+        categoria: "shopee",
+        nome: "Organizador de Cabos Magnético",
+        precoAntigo: "",
+        preco: "R$ 19,90",
+        imagem: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&q=80",
+        link: "https://shopee.com.br"
+      },
+      {
+        categoria: "shopee",
+        nome: "Mini Aspirador Portátil USB",
+        precoAntigo: "",
+        preco: "R$ 34,90",
+        imagem: "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=500&q=80",
+        link: "https://shopee.com.br"
+      },
+      {
+        categoria: "shopee",
+        nome: "Fita LED RGB Inteligente 5m",
+        precoAntigo: "",
+        preco: "R$ 29,90",
+        imagem: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&q=80",
+        link: "https://shopee.com.br"
       }
     ];
 
@@ -84,13 +92,25 @@
 
       filtrados.forEach(item => {
         const isShopee = item.categoria === 'shopee';
+        const mensagemZap = `Olá! Vim através da vitrine e tenho interesse na peça 3D: ${item.nome} (${item.preco})`;
         const urlDestino = item.link 
           ? item.link 
-          : `https://wa.me/${MEU_WHATSAPP}?text=${encodeURIComponent(`Olá! Tenho interesse na peça 3D: ${item.nome} (${item.preco})`)}`;
+          : `https://wa.me/${MEU_WHATSAPP}?text=${encodeURIComponent(mensagemZap)}`;
         
         const textoBotao = isShopee ? 'Ver na Shopee' : 'Encomendar no WhatsApp';
         const corBotao = isShopee ? 'bg-orange-600 hover:bg-orange-500 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white';
         const selo = isShopee ? 'Achadinho Shopee' : 'Impressão 3D';
+        
+        const blocoPreco = item.precoAntigo
+          ? `<div class="mt-2">
+               <span class="text-xs text-zinc-500 line-through block">De ${item.precoAntigo}</span>
+               <span class="text-emerald-400 font-bold text-xl">Por ${item.preco}</span>
+             </div>`
+          : `<p class="text-amber-400 font-bold text-xl mt-2">${item.preco}</p>`;
+
+        const seloPromo = item.precoAntigo
+          ? `<span class="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white shadow">PROMO</span>`
+          : '';
 
         grade.innerHTML += `
           <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
@@ -98,10 +118,11 @@
               <div class="relative h-48 bg-zinc-800">
                 <img src="${item.imagem}" alt="${item.nome}" class="w-full h-full object-cover">
                 <span class="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-950/80 text-amber-400 border border-zinc-700">${selo}</span>
+                ${seloPromo}
               </div>
               <div class="p-4">
                 <h2 class="font-semibold text-lg text-zinc-100 leading-snug">${item.nome}</h2>
-                <p class="text-amber-400 font-bold text-xl mt-2">${item.preco}</p>
+                ${blocoPreco}
               </div>
             </div>
             <div class="p-4 pt-0">
@@ -128,3 +149,4 @@
   </script>
 </body>
 </html>
+
