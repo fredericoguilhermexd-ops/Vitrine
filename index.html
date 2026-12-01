@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitrine do Dinho | Achadinhos & Impressões 3D</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+
+  <!-- Cabeçalho -->
+  <header class="max-w-4xl mx-auto px-4 pt-10 pb-6 text-center">
+    <h1 class="text-3xl font-bold tracking-tight text-amber-400">Vitrine do Dinho</h1>
+    <p class="text-zinc-400 mt-2 text-sm">Achadinhos selecionados da Shopee e peças exclusivas em Impressão 3D</p>
+    
+    <!-- Botões de Filtro -->
+    <div class="flex justify-center gap-2 mt-6">
+      <button onclick="filtrar('todos')" id="btn-todos" class="px-4 py-2 rounded-full text-sm font-medium bg-amber-500 text-zinc-950 transition">Todos</button>
+      <button onclick="filtrar('shopee')" id="btn-shopee" class="px-4 py-2 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">Achadinhos Shopee</button>
+      <button onclick="filtrar('3d')" id="btn-3d" class="px-4 py-2 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">Impressões 3D</button>
+    </div>
+  </header>
+
+  <!-- Grade de Produtos -->
+  <main class="max-w-4xl mx-auto px-4 pb-16">
+    <div id="grade-produtos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+  </main>
+
+  <script>
+    // 1. COLOQUE SEU WHATSAPP AQUI (DDD + Número, ex: 5521999999999)
+    const MEU_WHATSAPP = "5521999999999";
+
+    // 2. EDITE SEUS PRODUTOS AQUI (3 Shopee + 3 Impressões 3D)
+    const produtos = [
+      {
+        categoria: "shopee",
+        nome: "Organizador de Cabos Magnético",
+        preco: "R$ 19,90",
+        imagem: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&q=80",
+        link: "https://shopee.com.br" // Cole seu link de afiliado Shopee aqui
+      },
+      {
+        categoria: "shopee",
+        nome: "Mini Aspirador Portátil USB",
+        preco: "R$ 34,90",
+        imagem: "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=500&q=80",
+        link: "https://shopee.com.br" // Cole seu link de afiliado Shopee aqui
+      },
+      {
+        categoria: "shopee",
+        nome: "Fita LED RGB Inteligente 5m",
+        preco: "R$ 29,90",
+        imagem: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&q=80",
+        link: "https://shopee.com.br" // Cole seu link de afiliado Shopee aqui
+      },
+      {
+        categoria: "3d",
+        nome: "Chaveiro Personalizado em PETG",
+        preco: "R$ 15,00",
+        imagem: "https://images.unsplash.com/photo-1631541909061-71e349d1f203?w=500&q=80",
+        link: "" // Deixe vazio para abrir direto no seu WhatsApp
+      },
+      {
+        categoria: "3d",
+        nome: "Miniatura RPG Pintada à Mão",
+        preco: "R$ 45,00",
+        imagem: "https://images.unsplash.com/photo-1615672968435-75ade4d42402?w=500&q=80",
+        link: "" // Deixe vazio para abrir direto no seu WhatsApp
+      },
+      {
+        categoria: "3d",
+        nome: "Suporte Articulado de Mesa",
+        preco: "R$ 35,00",
+        imagem: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=500&q=80",
+        link: "" // Deixe vazio para abrir direto no seu WhatsApp
+      }
+    ];
+
+    function renderizar(filtro = 'todos') {
+      const grade = document.getElementById('grade-produtos');
+      grade.innerHTML = '';
+
+      const filtrados = filtro === 'todos' ? produtos : produtos.filter(p => p.categoria === filtro);
+
+      filtrados.forEach(item => {
+        const isShopee = item.categoria === 'shopee';
+        const urlDestino = item.link 
+          ? item.link 
+          : `https://wa.me/${MEU_WHATSAPP}?text=${encodeURIComponent(`Olá! Tenho interesse na peça 3D: ${item.nome} (${item.preco})`)}`;
+        
+        const textoBotao = isShopee ? 'Ver na Shopee' : 'Encomendar no WhatsApp';
+        const corBotao = isShopee ? 'bg-orange-600 hover:bg-orange-500 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white';
+        const selo = isShopee ? 'Achadinho Shopee' : 'Impressão 3D';
+
+        grade.innerHTML += `
+          <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="relative h-48 bg-zinc-800">
+                <img src="${item.imagem}" alt="${item.nome}" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-950/80 text-amber-400 border border-zinc-700">${selo}</span>
+              </div>
+              <div class="p-4">
+                <h2 class="font-semibold text-lg text-zinc-100 leading-snug">${item.nome}</h2>
+                <p class="text-amber-400 font-bold text-xl mt-2">${item.preco}</p>
+              </div>
+            </div>
+            <div class="p-4 pt-0">
+              <a href="${urlDestino}" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-4 rounded-xl font-semibold text-sm transition ${corBotao}">
+                ${textoBotao}
+              </a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filtrar(categoria) {
+      ['todos', 'shopee', '3d'].forEach(cat => {
+        const btn = document.getElementById(`btn-${cat}`);
+        btn.className = cat === categoria 
+          ? 'px-4 py-2 rounded-full text-sm font-medium bg-amber-500 text-zinc-950 transition'
+          : 'px-4 py-2 rounded-full text-sm font-medium bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition';
+      });
+      renderizar(categoria);
+    }
+
+    renderizar();
+  </script>
+</body>
+</html>
