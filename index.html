@@ -79,6 +79,33 @@
       <div id="grade" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
     </main>
 
+    <!-- Seção Quem Somos + Encomendas Personalizadas -->
+    <section class="max-w-5xl mx-auto px-4 pb-8">
+      <div class="placa rounded-xl p-6 sm:p-8 relative text-center max-w-3xl mx-auto">
+        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 shadow absolute top-3 left-3"></span>
+        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 shadow absolute top-3 right-3"></span>
+        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 shadow absolute bottom-3 left-3"></span>
+        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 shadow absolute bottom-3 right-3"></span>
+        <p class="taverna text-xs tracking-widest text-amber-300 uppercase">🛡️ Nossa História • Quem Somos 🛡️</p>
+        <h2 class="taverna text-xl sm:text-2xl font-bold text-amber-200 mt-1">Feito em Família, Pensando na Nossa Princesa</h2>
+        <p class="text-sm sm:text-base text-amber-100/90 mt-3 leading-relaxed">
+          A <strong>Taverna do Dinho</strong> nasceu de um sonho simples e cheio de propósito: como pai e mãe, eu e minha esposa decidimos investir na nossa impressora 3D para construir uma renda extra que nos permita viver das nossas vendas sem precisar passar o dia longe da nossa princesa.
+        </p>
+        <p class="text-sm sm:text-base text-amber-100/90 mt-2.5 leading-relaxed">
+          Cada peça que sai daqui — da impressão ao acabamento pintado à mão — é feita em casa com cuidado, para que possamos acompanhar cada passo e cada sorriso do crescimento dela de perto.
+        </p>
+        <div class="mt-5 pt-4 border-t border-amber-900/80">
+          <p class="taverna text-sm font-bold text-amber-300">💡 Tem alguma ideia para imprimir em 3D?</p>
+          <p class="text-xs sm:text-sm text-amber-100/90 mt-1">
+            Fala com a gente! Seja um personagem, chaveiro, suporte ou presente especial, a gente analisa o projeto e vê como imprimir para você.
+          </p>
+          <a id="ideia-link" href="#" target="_blank" class="taverna inline-block mt-3 px-5 py-2.5 rounded-lg text-xs font-bold bg-emerald-700 text-white border-2 border-emerald-400 hover:brightness-110 transition">
+            💬 Mandar Minha Ideia no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Banner Parceiro da Taverna (Zêu Cachaça Artesanal) -->
     <section class="max-w-5xl mx-auto px-4 pb-14">
       <a id="cachaca-link" href="#" target="_blank" class="placa rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 hover:brightness-110 transition relative">
@@ -206,6 +233,7 @@
     document.getElementById("banner-sub").textContent=BANNER.subtitulo;
     document.getElementById("banner-btn").textContent=BANNER.botao;
     document.getElementById("banner-link").href=BANNER.link;
+    document.getElementById("ideia-link").href="https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim pela Vitrine da Taverna e tenho uma ideia personalizada para imprimir em 3D!");
     document.getElementById("cachaca-link").href="https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim pela Vitrine da Taverna e fiquei interessado na Zêu Cachaça Artesanal!");
 
     function zapUrl(i,extra=""){
