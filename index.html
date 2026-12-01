@@ -65,9 +65,42 @@
   <script>
     const ZAP="5521971077122";
     const itens=[
-      {cat:"3d",nome:"Miniatura Anão Guerreiro com Urso",de:"R$ 89,90",por:"R$ 75,00",imgs:["IMG-20261118-WA0016.jpg"],desc:"• Material: PETG resistente\n• Pintura artesanal dourada\n• Ideal para RPG ou coleção.",link:""},
-      {cat:"3d",nome:"Chaveiro Personalizado PETG",de:"",por:"R$ 15,00",imgs:["https://images.unsplash.com/photo-1631541909061-71e349d1f203?w=500&q=80"],desc:"• Feito em PETG resistente\n• Personalizável sob encomenda.",link:""},
-      {cat:"shopee",nome:"Organizador de Cabos Magnético",de:"",por:"R$ 19,90",imgs:["https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&q=80"],desc:"• Mantém cabos organizados\n• Link oficial da Shopee.",link:"https://shopee.com.br"}
+      {
+        cat:"3d",
+        nome:"Escultura Urso Grande (Edição Colecionador)",
+        de:"R$ 105,00",
+        por:"R$ 85,00",
+        imgs:["urso-maior-1.jpg","urso-maior-2.jpg","urso-maior-3.jpg"],
+        desc:"• Peça robusta impressa em PETG de alta resistência (142g)\n• Pintura artesanal detalhada\n• Destaque para estante, setup gamer ou mesas de RPG.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Miniatura Anão Guerreiro com Urso",
+        de:"R$ 89,90",
+        por:"R$ 75,00",
+        imgs:["IMG-20261118-WA0016.jpg"],
+        desc:"• Material: PETG resistente (124g)\n• Pintura manual artesanal com acabamento dourado\n• Ideal para mesas de RPG (D&D, Tormenta20) ou coleção.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Escultura Urso Médio",
+        de:"R$ 75,00",
+        por:"R$ 55,00",
+        imgs:["urso-menor-1.jpg","urso-menor-2.jpg"],
+        desc:"• Impressão 3D em PETG resistente (46g)\n• Acabamento pintado à mão\n• Tamanho compacto ideal para decoração ou RPG.",
+        link:""
+      },
+      {
+        cat:"shopee",
+        nome:"Organizador de Cabos Magnético",
+        de:"",
+        por:"R$ 19,90",
+        imgs:["https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&q=80"],
+        desc:"• Mantém cabos organizados na mesa\n• Link oficial da Shopee.",
+        link:"https://shopee.com.br"
+      }
     ];
     let sel=null,idxF=0;
     function zapUrl(i){return i.link||"https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim através da vitrine e tenho interesse em: "+i.nome+" ("+i.por+")")}
@@ -77,7 +110,8 @@
         if(f!=="todos"&&i.cat!==f)return;
         const sh=i.cat==="shopee";
         const pr=i.de?'<span class="text-xs text-stone-400 line-through block">De '+i.de+'</span><span class="text-emerald-400 font-bold text-xl">Por '+i.por+'</span>':'<span class="text-amber-400 font-bold text-xl">'+i.por+'</span>';
-        g.innerHTML+='<div class="pedra rounded-xl overflow-hidden flex flex-col justify-between"><div><div onclick="abrir('+x+')" class="relative h-52 bg-stone-950 border-b-4 border-stone-700 cursor-pointer"><img src="'+i.imgs[0]+'" class="w-full h-full object-cover"><span class="taverna absolute top-3 left-3 text-xs font-bold px-2 py-1 rounded bg-stone-950/90 text-amber-300 border border-stone-600">'+(sh?"Shopee":"Forja 3D")+'</span>'+(i.de?'<span class="taverna absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded bg-emerald-700 border border-emerald-400">OFERTA</span>':'')+'</div><div class="p-4"><h2 class="taverna font-bold text-lg text-amber-50">'+i.nome+'</h2><div class="mt-2 bg-stone-950/60 px-3 py-2 rounded border border-stone-700">'+pr+'</div></div></div><div class="p-4 pt-0 flex flex-col gap-2"><button type="button" onclick="abrir('+x+')" class="taverna w-full py-2 rounded-lg font-bold text-xs bg-stone-800 text-amber-200 border-2 border-stone-600">🔍 Veja mais</button><a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 '+(sh?"bg-orange-700 border-orange-400":"bg-emerald-700 border-emerald-400")+'">'+(sh?"Ver na Shopee":"Encomendar no WhatsApp")+'</a></div></div>';
+        const fotosTag=i.imgs.length>1?'<span class="absolute bottom-2 right-2 text-xs bg-stone-950/90 text-amber-200 px-2 py-0.5 rounded border border-stone-600">📷 +'+ (i.imgs.length-1) +'</span>':'';
+        g.innerHTML+='<div class="pedra rounded-xl overflow-hidden flex flex-col justify-between"><div><div onclick="abrir('+x+')" class="relative h-52 bg-stone-950 border-b-4 border-stone-700 cursor-pointer"><img src="'+i.imgs[0]+'" class="w-full h-full object-cover"><span class="taverna absolute top-3 left-3 text-xs font-bold px-2 py-1 rounded bg-stone-950/90 text-amber-300 border border-stone-600">'+(sh?"Shopee":"Forja 3D")+'</span>'+(i.de?'<span class="taverna absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded bg-emerald-700 border border-emerald-400">OFERTA</span>':'')+fotosTag+'</div><div class="p-4"><h2 class="taverna font-bold text-lg text-amber-50">'+i.nome+'</h2><div class="mt-2 bg-stone-950/60 px-3 py-2 rounded border border-stone-700">'+pr+'</div></div></div><div class="p-4 pt-0 flex flex-col gap-2"><button type="button" onclick="abrir('+x+')" class="taverna w-full py-2 rounded-lg font-bold text-xs bg-stone-800 text-amber-200 border-2 border-stone-600">🔍 Veja mais</button><a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 '+(sh?"bg-orange-700 border-orange-400":"bg-emerald-700 border-emerald-400")+'">'+(sh?"Ver na Shopee":"Encomendar no WhatsApp")+'</a></div></div>';
       });
     }
     function filtrar(c){
@@ -102,50 +136,6 @@
     function foto(d){idxF=(idxF+d+sel.imgs.length)%sel.imgs.length;verFoto()}
     function fechar(){document.getElementById("modal").classList.add("hidden")}
     render("todos");
-  </script>
-</body>
-</html>
-temSelecionado.categoria === 'shopee';
-      const msg = "Olá! Vim através da vitrine e tenho interesse na peça 3D: " + itemSelecionado.nome + " (" + itemSelecionado.preco + ")";
-      const url = itemSelecionado.link ? itemSelecionado.link : "https://wa.me/" + MEU_WHATSAPP + "?text=" + encodeURIComponent(msg);
-
-      document.getElementById('modal-selo').textContent = isShopee ? 'Achadinho Shopee' : 'Relíquia Forjada em 3D';
-      document.getElementById('modal-titulo').textContent = itemSelecionado.nome;
-      document.getElementById('modal-descricao').textContent = itemSelecionado.descricao;
-      document.getElementById('modal-preco').innerHTML = itemSelecionado.precoAntigo
-        ? '<span class="text-xs text-stone-400 line-through mr-2">De ' + itemSelecionado.precoAntigo + '</span><span class="text-emerald-400 font-bold text-2xl">Por ' + itemSelecionado.preco + '</span>'
-        : '<span class="text-amber-400 font-bold text-2xl">' + itemSelecionado.preco + '</span>';
-
-      const btn = document.getElementById('modal-btn-acao');
-      btn.href = url;
-      btn.textContent = isShopee ? 'Comprar na Shopee' : 'Encomendar no WhatsApp';
-      btn.className = 'fonte-taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 ' + (isShopee ? 'bg-orange-700 border-orange-400' : 'bg-emerald-700 border-emerald-400');
-
-      atualizarFoto();
-      document.getElementById('modal-detalhes').classList.remove('hidden');
-    }
-
-    function atualizarFoto() {
-      const total = itemSelecionado.imagens.length;
-      document.getElementById('modal-img').src = itemSelecionado.imagens[indiceFoto];
-      document.getElementById('modal-prev').classList.toggle('hidden', total <= 1);
-      document.getElementById('modal-next').classList.toggle('hidden', total <= 1);
-      const cont = document.getElementById('modal-contador');
-      cont.classList.toggle('hidden', total <= 1);
-      cont.textContent = (indiceFoto + 1) + ' / ' + total;
-    }
-
-    function mudarFoto(dir) {
-      const total = itemSelecionado.imagens.length;
-      indiceFoto = (indiceFoto + dir + total) % total;
-      atualizarFoto();
-    }
-
-    function fecharModal() {
-      document.getElementById('modal-detalhes').classList.add('hidden');
-    }
-
-    renderizar('todos');
   </script>
 </body>
 </html>
