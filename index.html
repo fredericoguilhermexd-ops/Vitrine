@@ -131,12 +131,12 @@
       },
       {
         cat:"shopee",
-        nome:"Organizador de Cabos Magnético",
+        nome:"Mini Game Portátil R36S Retrô",
         de:"",
-        por:"R$ 19,90",
-        imgs:["https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&q=80"],
-        desc:"• Mantém cabos organizados na mesa\n• Link oficial da Shopee.",
-        link:"https://shopee.com.br"
+        por:"Conferir oferta na Shopee",
+        imgs:["17yw4sg-11134201-7rffj-m3b1h2theljx0b.jpg","pwdcasg-11134201-7rfey-m3b1gsewmr6vb3.jpg","3la4fsg-11134201-7rfgp-m3b1goe2inog33.jpg"],
+        desc:"• Processador RK3326 (1,5 GHz / 64 bits) para clássicos 2D e 3D\n• Duplo joystick analógico + botões traseiros L1/L2/R1/R2\n• Bateria de 3500 mAh (até 6 horas de jogo)\n• Compra segura com entrega oficial pela Shopee.",
+        link:"https://s.shopee.com.br/5qAAxjwgQK"
       }
     ];
     let sel=null,idxF=0,modoEntrega="local";
@@ -150,10 +150,10 @@
       itens.forEach((i,x)=>{
         if(f!=="todos"&&i.cat!==f)return;
         const sh=i.cat==="shopee";
-        const pr=i.de?'<span class="text-xs text-stone-400 line-through block">De '+i.de+'</span><span class="text-emerald-400 font-bold text-xl">Por '+i.por+'</span>':'<span class="text-amber-400 font-bold text-xl">'+i.por+'</span>';
+        const pr=i.de?'<span class="text-xs text-stone-400 line-through block">De '+i.de+'</span><span class="text-emerald-400 font-bold text-xl">Por '+i.por+'</span>':'<span class="text-amber-400 font-bold text-lg">'+i.por+'</span>';
         const fotosTag=i.imgs.length>1?'<span class="absolute bottom-2 right-2 text-xs bg-stone-950/90 text-amber-200 px-2 py-0.5 rounded border border-stone-600">📷 +'+ (i.imgs.length-1) +'</span>':'';
         const prazoTag=sh?'':'<p class="text-[11px] text-amber-300/80 mt-2">⏳ Sob encomenda (prazo inclui produção + envio)</p>';
-        g.innerHTML+='<div class="pedra rounded-xl overflow-hidden flex flex-col justify-between"><div><div onclick="abrir('+x+')" class="relative h-52 bg-stone-950 border-b-4 border-stone-700 cursor-pointer"><img src="'+i.imgs[0]+'" class="w-full h-full object-cover"><span class="taverna absolute top-3 left-3 text-xs font-bold px-2 py-1 rounded bg-stone-950/90 text-amber-300 border border-stone-600">'+(sh?"Shopee":"Forja 3D")+'</span>'+(i.de?'<span class="taverna absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded bg-emerald-700 border border-emerald-400">OFERTA</span>':'')+fotosTag+'</div><div class="p-4"><h2 class="taverna font-bold text-lg text-amber-50">'+i.nome+'</h2><div class="mt-2 bg-stone-950/60 px-3 py-2 rounded border border-stone-700">'+pr+'</div>'+prazoTag+'</div></div><div class="p-4 pt-0 flex flex-col gap-2"><button type="button" onclick="abrir('+x+')" class="taverna w-full py-2 rounded-lg font-bold text-xs bg-stone-800 text-amber-200 border-2 border-stone-600">🔍 Veja mais / Calcular Frete</button><a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 '+(sh?"bg-orange-700 border-orange-400":"bg-emerald-700 border-emerald-400")+'">'+(sh?"Ver na Shopee":"Encomendar no WhatsApp")+'</a></div></div>';
+        g.innerHTML+='<div class="pedra rounded-xl overflow-hidden flex flex-col justify-between"><div><div onclick="abrir('+x+')" class="relative h-52 bg-stone-950 border-b-4 border-stone-700 cursor-pointer"><img src="'+i.imgs[0]+'" class="w-full h-full object-cover"><span class="taverna absolute top-3 left-3 text-xs font-bold px-2 py-1 rounded bg-stone-950/90 text-amber-300 border border-stone-600">'+(sh?"Shopee":"Forja 3D")+'</span>'+(i.de?'<span class="taverna absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded bg-emerald-700 border border-emerald-400">OFERTA</span>':'')+fotosTag+'</div><div class="p-4"><h2 class="taverna font-bold text-lg text-amber-50">'+i.nome+'</h2><div class="mt-2 bg-stone-950/60 px-3 py-2 rounded border border-stone-700">'+pr+'</div>'+prazoTag+'</div></div><div class="p-4 pt-0 flex flex-col gap-2"><button type="button" onclick="abrir('+x+')" class="taverna w-full py-2 rounded-lg font-bold text-xs bg-stone-800 text-amber-200 border-2 border-stone-600">'+(sh?"🔍 Veja mais fotos e detalhes":"🔍 Veja mais / Calcular Frete")+'</button><a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 '+(sh?"bg-orange-700 border-orange-400":"bg-emerald-700 border-emerald-400")+'">'+(sh?"Ver na Shopee":"Encomendar no WhatsApp")+'</a></div></div>';
       });
     }
 
@@ -166,7 +166,7 @@
       sel=itens[x];idxF=0;const sh=sel.cat==="shopee";
       document.getElementById("m-tit").textContent=sel.nome;
       document.getElementById("m-desc").textContent=sel.desc;
-      document.getElementById("m-pre").innerHTML=sel.de?'<span class="text-xs text-stone-400 line-through mr-2">De '+sel.de+'</span><span class="text-emerald-400 font-bold text-2xl">Por '+sel.por+'</span>':'<span class="text-amber-400 font-bold text-2xl">'+sel.por+'</span>';
+      document.getElementById("m-pre").innerHTML=sel.de?'<span class="text-xs text-stone-400 line-through mr-2">De '+sel.de+'</span><span class="text-emerald-400 font-bold text-2xl">Por '+sel.por+'</span>':'<span class="text-amber-400 font-bold text-xl">'+sel.por+'</span>';
       document.getElementById("box-frete").classList.toggle("hidden",sh);
       document.getElementById("input-cep").value="";
       setEntrega("local");
