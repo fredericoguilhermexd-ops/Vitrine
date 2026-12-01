@@ -3,104 +3,218 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vitrine do Dinho | Taverna 3D & Achadinhos</title>
+  <title>Vitrine do Dinho | Taverna 3D</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:wght@400;600&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Lora', serif;
-      /* Textura procedural de tábuas de madeira escura de taverna */
       background-color: #1c1008;
-      background-image: 
-        repeating-linear-gradient(90deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 2px, transparent 2px, transparent 90px),
-        repeating-linear-gradient(0deg, rgba(255,190,120,0.03) 0px, rgba(255,190,120,0.03) 1px, transparent 1px, transparent 6px),
-        radial-gradient(circle at top center, #3b2110 0%, #160c05 100%);
-      background-attachment: fixed;
+      background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.3) 0px, rgba(0,0,0,0.3) 2px, transparent 2px, transparent 85px), radial-gradient(circle at top, #3b2110 0%, #140a04 100%);
     }
-
-    .fonte-taverna {
-      font-family: 'Cinzel', serif;
-    }
-
-    /* Estilo de Placa de Madeira Pendurada */
+    .fonte-taverna { font-family: 'Cinzel', serif; }
     .placa-madeira {
-      background: linear-gradient(180deg, #4e2b14 0%, #361c0b 50%, #271306 100%);
+      background: linear-gradient(180deg, #4e2b14 0%, #271306 100%);
       border: 4px solid #1a0b03;
-      box-shadow: 
-        inset 0 2px 4px rgba(255, 196, 120, 0.25),
-        inset 0 -4px 8px rgba(0, 0, 0, 0.8),
-        0 14px 25px rgba(0, 0, 0, 0.85);
-      position: relative;
+      box-shadow: inset 0 2px 4px rgba(255,196,120,0.25), 0 12px 24px rgba(0,0,0,0.85);
     }
-
-    /* Moldura estilo Pedra Talhada */
     .moldura-pedra {
-      background-color: #2c2a29;
-      background-image: 
-        radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0),
-        radial-gradient(rgba(0,0,0,0.35) 1px, transparent 0),
-        linear-gradient(145deg, #3a3735 0%, #242221 50%, #1c1a19 100%);
-      background-size: 16px 16px, 24px 24px, 100% 100%;
-      background-position: 0 0, 8px 8px, 0 0;
-      border: 4px solid #4d4946;
-      border-top-color: #696460;
-      border-left-color: #5c5754;
-      border-right-color: #2e2b29;
-      border-bottom-color: #1f1d1c;
-      box-shadow: 
-        inset 0 0 12px rgba(0, 0, 0, 0.85),
-        0 10px 20px rgba(0, 0, 0, 0.75);
-    }
-
-    /* Botão estilo Ferro/Couro */
-    .btn-tabua {
-      background: linear-gradient(180deg, #593318 0%, #3a1f0d 100%);
-      border: 2px solid #784824;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.6);
-    }
-    .btn-tabua:hover {
-      background: linear-gradient(180deg, #6e401f 0%, #472610 100%);
-    }
-    .btn-tabua-ativo {
-      background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
-      border: 2px solid #fbbf24;
-      color: #fffbeb;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+      background: linear-gradient(145deg, #3a3735 0%, #1c1a19 100%);
+      border: 4px solid #5c5754;
+      border-right-color: #262422;
+      border-bottom-color: #1a1817;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.75);
     }
   </style>
 </head>
-<body class="text-amber-50 antialiased min-h-screen flex flex-col justify-between">
+<body class="text-amber-50 min-h-screen flex flex-col justify-between">
 
   <div>
-    <!-- Cabeçalho com Correntes e Placa de Madeira -->
-    <header class="max-w-4xl mx-auto px-4 pt-0 pb-6 text-center">
-      <!-- Correntes segurando a placa -->
-      <div class="flex justify-center gap-44 sm:gap-72">
-        <div class="w-2.5 h-8 bg-gradient-to-b from-zinc-900 via-zinc-600 to-zinc-800 border-x border-zinc-950 shadow-md"></div>
-        <div class="w-2.5 h-8 bg-gradient-to-b from-zinc-900 via-zinc-600 to-zinc-800 border-x border-zinc-950 shadow-md"></div>
+    <header class="max-w-4xl mx-auto px-4 pb-6 text-center">
+      <div class="flex justify-center gap-40 sm:gap-72">
+        <div class="w-2.5 h-7 bg-zinc-700 border-x border-zinc-950"></div>
+        <div class="w-2.5 h-7 bg-zinc-700 border-x border-zinc-950"></div>
       </div>
 
-      <!-- Placa de Madeira -->
-      <div class="placa-madeira rounded-xl px-6 py-6 sm:px-12 sm:py-8 max-w-2xl mx-auto">
-        <!-- Pregos de ferro nos 4 cantos da placa -->
-        <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border-2 border-zinc-500 shadow-inner absolute top-3 left-3"></span>
-        <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border-2 border-zinc-500 shadow-inner absolute top-3 right-3"></span>
-        <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border-2 border-zinc-500 shadow-inner absolute bottom-3 left-3"></span>
-        <span class="w-3.5 h-3.5 rounded-full bg-zinc-800 border-2 border-zinc-500 shadow-inner absolute bottom-3 right-3"></span>
+      <div class="placa-madeira rounded-xl px-6 py-6 max-w-2xl mx-auto relative">
+        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 absolute top-3 left-3"></span>
+        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 absolute top-3 right-3"></span>
+        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 absolute bottom-3 left-3"></span>
+        <span class="w-3 h-3 rounded-full bg-zinc-700 border border-zinc-400 absolute bottom-3 right-3"></span>
 
-        <div class="text-xs uppercase tracking-[0.25em] text-amber-400/80 mb-1 fonte-taverna">⚔️ Bem-vindo à Taverna ⚔️</div>
-        <h1 class="fonte-taverna text-3xl sm:text-5xl font-black tracking-wide text-amber-300 drop-shadow-[0_3px_3px_rgba(0,0,0,0.95)]">
-          Vitrine do Dinho
-        </h1>
-        <p class="text-amber-100/85 mt-2 text-sm sm:text-base italic">
-          Relíquias forjadas em Impressão 3D & Achadinhos da Shopee
-        </p>
+        <p class="fonte-taverna text-xs tracking-widest text-amber-400 uppercase">⚔️ Bem-vindo à Taverna ⚔️</p>
+        <h1 class="fonte-taverna text-3xl sm:text-5xl font-black text-amber-300 mt-1">Vitrine do Dinho</h1>
+        <p class="text-amber-100/80 text-sm mt-2">Relíquias forjadas em Impressão 3D & Achadinhos da Shopee</p>
       </div>
 
-      <!-- Botões de Filtro -->
-      <div class="flex flex-wrap justify-center gap-3 mt-7">
-        <button onclick="filtrar('todos')" id="btn-todos" class="fonte-taverna px-5 py-2 rounded-lg text-xs sm:text-sm font-bold tracking-wider btn-tabua-ativo transition">Todos os Itens</button>
-        <button onclick="filtrar('3d')" id="btn-3d" class="fonte-taverna px-5 py-2 rounded-lg text-xs sm:text-sm font-bold tracking-wider text-amber-200 btn-tabua transition">Forja 3D</button>
-        <button onclick="filtrar('shopee')" id="btn-shopee" class="fonte-taverna px-5 py-2 rounded-lg text-xs sm:text
+      <div class="flex flex-wrap justify-center gap-2 mt-6">
+        <button type="button" onclick="filtrar('todos')" id="btn-todos" class="fonte-taverna px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-600 text-white border-2 border-amber-300">Todos</button>
+        <button type="button" onclick="filtrar('3d')" id="btn-3d" class="fonte-taverna px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-950 text-amber-200 border-2 border-amber-800">Forja 3D</button>
+        <button type="button" onclick="filtrar('shopee')" id="btn-shopee" class="fonte-taverna px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-950 text-amber-200 border-2 border-amber-800">Achadinhos Shopee</button>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 pb-16">
+      <div id="grade-produtos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+    </main>
+  </div>
+
+  <div id="modal-detalhes" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4" onclick="if(event.target===this) fecharModal()">
+    <div class="moldura-pedra rounded-xl max-w-lg w-full overflow-hidden">
+      <div class="relative h-64 bg-zinc-950 border-b-4 border-stone-700">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-contain">
+        <button type="button" onclick="fecharModal()" class="absolute top-3 right-3 bg-stone-900 text-amber-200 w-9 h-9 rounded-lg font-bold border border-stone-600">✕</button>
+        <button type="button" id="modal-prev" onclick="mudarFoto(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-stone-900 text-amber-300 w-9 h-9 rounded-lg border border-stone-600 font-bold">‹</button>
+        <button type="button" id="modal-next" onclick="mudarFoto(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-stone-900 text-amber-300 w-9 h-9 rounded-lg border border-stone-600 font-bold">›</button>
+        <span id="modal-contador" class="hidden absolute bottom-2 right-2 text-xs bg-stone-950 px-2 py-1 rounded border border-stone-600"></span>
+      </div>
+      <div class="p-5">
+        <span id="modal-selo" class="fonte-taverna text-xs font-bold text-amber-400 uppercase"></span>
+        <h2 id="modal-titulo" class="fonte-taverna text-xl font-bold text-amber-50 mt-1"></h2>
+        <div id="modal-preco" class="mt-2"></div>
+        <p id="modal-descricao" class="text-sm text-stone-200 mt-3 whitespace-pre-line bg-stone-950/60 p-3 rounded border border-stone-700"></p>
+        <a id="modal-btn-acao" href="#" target="_blank" rel="noopener noreferrer" class="fonte-taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4"></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="placa-madeira border-x-0 border-b-0 py-5 text-center text-xs text-amber-200/75">
+    <p class="fonte-taverna text-amber-400 font-bold">Taverna do Dinho • Rio de Janeiro</p>
+  </footer>
+
+  <script>
+    const MEU_WHATSAPP = "5521971077122";
+
+    const produtos = [
+      {
+        categoria: "3d",
+        nome: "Miniatura Anão Guerreiro com Urso",
+        precoAntigo: "R$ 89,90",
+        preco: "R$ 75,00",
+        imagens: ["IMG-20261118-WA0016.jpg"],
+        descricao: "• Material: PETG de alta resistência\n• Acabamento: Pintura manual artesanal com detalhes dourados\n• Ideal para RPG ou decoração.",
+        link: ""
+      },
+      {
+        categoria: "3d",
+        nome: "Chaveiro Personalizado em PETG",
+        precoAntigo: "",
+        preco: "R$ 15,00",
+        imagens: ["https://images.unsplash.com/photo-1631541909061-71e349d1f203?w=500&q=80"],
+        descricao: "• Chaveiro impresso em 3D com PETG resistente\n• Personalizável com nomes ou símbolos.",
+        link: ""
+      },
+      {
+        categoria: "shopee",
+        nome: "Organizador de Cabos Magnético",
+        precoAntigo: "",
+        preco: "R$ 19,90",
+        imagens: ["https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&q=80"],
+        descricao: "• Mantém cabos organizados na mesa\n• Compra segura pelo link oficial da Shopee.",
+        link: "https://shopee.com.br"
+      }
+    ];
+
+    let itemSelecionado = null;
+    let indiceFoto = 0;
+
+    function renderizar(filtro) {
+      const grade = document.getElementById('grade-produtos');
+      grade.innerHTML = '';
+
+      produtos.forEach((item, idx) => {
+        if (filtro !== 'todos' && item.categoria !== filtro) return;
+
+        const isShopee = item.categoria === 'shopee';
+        const msg = "Olá! Vim através da vitrine e tenho interesse na peça 3D: " + item.nome + " (" + item.preco + ")";
+        const url = item.link ? item.link : "https://wa.me/" + MEU_WHATSAPP + "?text=" + encodeURIComponent(msg);
+        const btnTexto = isShopee ? 'Ver na Shopee' : 'Encomendar no WhatsApp';
+        const btnCor = isShopee ? 'bg-orange-700 border-orange-400' : 'bg-emerald-700 border-emerald-400';
+        const selo = isShopee ? 'Achadinho Shopee' : 'Forja 3D';
+
+        const precoHtml = item.precoAntigo
+          ? '<span class="text-xs text-stone-400 line-through block">De ' + item.precoAntigo + '</span><span class="text-emerald-400 font-bold text-xl">Por ' + item.preco + '</span>'
+          : '<span class="text-amber-400 font-bold text-xl">' + item.preco + '</span>';
+
+        const promoHtml = item.precoAntigo
+          ? '<span class="fonte-taverna absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded bg-emerald-700 border border-emerald-400">OFERTA</span>'
+          : '';
+
+        grade.innerHTML +=
+          '<div class="moldura-pedra rounded-xl overflow-hidden flex flex-col justify-between">' +
+            '<div>' +
+              '<div onclick="abrirModal(' + idx + ')" class="relative h-52 bg-stone-950 border-b-4 border-stone-700 cursor-pointer">' +
+                '<img src="' + item.imagens[0] + '" alt="' + item.nome + '" class="w-full h-full object-cover">' +
+                '<span class="fonte-taverna absolute top-3 left-3 text-xs font-bold px-2 py-1 rounded bg-stone-950/90 text-amber-300 border border-stone-600">' + selo + '</span>' +
+                promoHtml +
+              '</div>' +
+              '<div class="p-4">' +
+                '<h2 class="fonte-taverna font-bold text-lg text-amber-50">' + item.nome + '</h2>' +
+                '<div class="mt-2 bg-stone-950/60 px-3 py-2 rounded border border-stone-700">' + precoHtml + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="p-4 pt-0 flex flex-col gap-2">' +
+              '<button type="button" onclick="abrirModal(' + idx + ')" class="fonte-taverna w-full py-2 px-3 rounded-lg font-bold text-xs bg-stone-800 text-amber-200 border-2 border-stone-600">🔍 Veja mais detalhes</button>' +
+              '<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="fonte-taverna block w-full text-center py-2.5 px-3 rounded-lg font-bold text-xs text-white border-2 ' + btnCor + '">' + btnTexto + '</a>' +
+            '</div>' +
+          '</div>';
+      });
+    }
+
+    function filtrar(categoria) {
+      ['todos', '3d', 'shopee'].forEach(cat => {
+        const b = document.getElementById('btn-' + cat);
+        b.className = cat === categoria
+          ? 'fonte-taverna px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-600 text-white border-2 border-amber-300'
+          : 'fonte-taverna px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-950 text-amber-200 border-2 border-amber-800';
+      });
+      renderizar(categoria);
+    }
+
+    function abrirModal(idx) {
+      itemSelecionado = produtos[idx];
+      indiceFoto = 0;
+      const isShopee = itemSelecionado.categoria === 'shopee';
+      const msg = "Olá! Vim através da vitrine e tenho interesse na peça 3D: " + itemSelecionado.nome + " (" + itemSelecionado.preco + ")";
+      const url = itemSelecionado.link ? itemSelecionado.link : "https://wa.me/" + MEU_WHATSAPP + "?text=" + encodeURIComponent(msg);
+
+      document.getElementById('modal-selo').textContent = isShopee ? 'Achadinho Shopee' : 'Relíquia Forjada em 3D';
+      document.getElementById('modal-titulo').textContent = itemSelecionado.nome;
+      document.getElementById('modal-descricao').textContent = itemSelecionado.descricao;
+      document.getElementById('modal-preco').innerHTML = itemSelecionado.precoAntigo
+        ? '<span class="text-xs text-stone-400 line-through mr-2">De ' + itemSelecionado.precoAntigo + '</span><span class="text-emerald-400 font-bold text-2xl">Por ' + itemSelecionado.preco + '</span>'
+        : '<span class="text-amber-400 font-bold text-2xl">' + itemSelecionado.preco + '</span>';
+
+      const btn = document.getElementById('modal-btn-acao');
+      btn.href = url;
+      btn.textContent = isShopee ? 'Comprar na Shopee' : 'Encomendar no WhatsApp';
+      btn.className = 'fonte-taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 ' + (isShopee ? 'bg-orange-700 border-orange-400' : 'bg-emerald-700 border-emerald-400');
+
+      atualizarFoto();
+      document.getElementById('modal-detalhes').classList.remove('hidden');
+    }
+
+    function atualizarFoto() {
+      const total = itemSelecionado.imagens.length;
+      document.getElementById('modal-img').src = itemSelecionado.imagens[indiceFoto];
+      document.getElementById('modal-prev').classList.toggle('hidden', total <= 1);
+      document.getElementById('modal-next').classList.toggle('hidden', total <= 1);
+      const cont = document.getElementById('modal-contador');
+      cont.classList.toggle('hidden', total <= 1);
+      cont.textContent = (indiceFoto + 1) + ' / ' + total;
+    }
+
+    function mudarFoto(dir) {
+      const total = itemSelecionado.imagens.length;
+      indiceFoto = (indiceFoto + dir + total) % total;
+      atualizarFoto();
+    }
+
+    function fecharModal() {
+      document.getElementById('modal-detalhes').classList.add('hidden');
+    }
+
+    renderizar('todos');
+  </script>
+</body>
+</html>
