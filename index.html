@@ -75,9 +75,23 @@
     @keyframes surgir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
     .surgir{animation:surgir .5s ease both}
     html{scroll-behavior:smooth}
+
+    @media (max-width:640px){
+      h1{font-size:2rem!important;line-height:1.05}
+      #grade{grid-template-columns:1fr 1fr!important;gap:12px!important}
+      .placa{padding:18px 14px!important}
+      video{border-radius:12px}
+    }
+    .card-produto:active{transform:scale(.98)}
   </style>
 </head>
 <body class="text-amber-50 min-h-screen flex flex-col justify-between">
+<div id="abertura" style="position:fixed;inset:0;background:#160b04;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease;text-align:center;padding:20px">
+  <p style="font-family:Cinzel,serif;color:#fcd34d;font-size:clamp(28px,7vw,52px);font-weight:900;margin:0">Vitrine Encantada 3D</p>
+  <p style="color:#fef3c7;opacity:.9;margin-top:8px">Peças impressas e pintadas à mão, uma por uma</p>
+</div>
+<script>setTimeout(function(){var a=document.getElementById('abertura');a.style.opacity='0';setTimeout(function(){a.remove()},650)},1400)</script>
+
   <div>
     <header class="max-w-4xl mx-auto px-4 pb-6 text-center">
       <div class="flex justify-center gap-40 sm:gap-72">
