@@ -67,6 +67,14 @@
       border-bottom-color:#1c1a19;
       box-shadow:inset 0 0 0 2px #24211f,inset 0 0 14px rgba(0,0,0,.85),0 12px 24px rgba(0,0,0,.85);
     }
+
+    .card-produto{transition:transform .25s ease,box-shadow .25s ease}
+    .card-produto:hover{transform:translateY(-4px)}
+    .card-produto img{transition:transform .4s ease}
+    .card-produto:hover img{transform:scale(1.04)}
+    @keyframes surgir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .surgir{animation:surgir .5s ease both}
+    html{scroll-behavior:smooth}
   </style>
 </head>
 <body class="text-amber-50 min-h-screen flex flex-col justify-between">
@@ -81,13 +89,14 @@
         <span class="parafuso top-2.5 right-2.5"></span>
         <span class="parafuso bottom-2.5 left-2.5"></span>
         <span class="parafuso bottom-2.5 right-2.5"></span>
-        <p class="taverna text-xs tracking-widest text-amber-300 drop-shadow">✨ BEM-VINDO À VITRINE ENCANTADA ✨</p>
+        <p class="taverna text-xs tracking-widest text-amber-300 drop-shadow">Peças impressas e pintadas à mão, uma por uma</p>
         <h1 class="taverna text-3xl sm:text-5xl font-black text-amber-300 mt-1 drop-shadow-[0_3px_2px_rgba(0,0,0,.95)]">Vitrine Encantada 3D</h1>
-        <p class="text-amber-100/90 text-sm mt-2 drop-shadow">Relíquias forjadas em Impressão 3D • Envio para todo o Brasil</p>
+        <p class="text-amber-100/90 text-sm mt-2 drop-shadow">Feito em família no Rio de Janeiro • Envio para todo o Brasil</p>
       </div>
       <div class="flex flex-wrap justify-center gap-2 mt-6">
         <button type="button" onclick="filtrar('todos')" id="btn-todos" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300 shadow">Todos</button>
         <button type="button" onclick="filtrar('3d')" id="btn-3d" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow">Forja 3D</button>
+        <button type="button" onclick="filtrar('natal')" id="btn-natal" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow">Natal</button>
         <button type="button" onclick="filtrar('shopee')" id="btn-shopee" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow">Achadinhos Shopee</button>
       </div>
     </header>
@@ -308,7 +317,7 @@
         link:""
       },
       {
-        cat:"3d",
+        cat:"natal",
         nome:"Papai Noel — Decoração de Natal",
         de:"",
         por:"Encomenda no WhatsApp",
@@ -317,7 +326,7 @@
         link:""
       },
       {
-        cat:"3d",
+        cat:"natal",
         nome:"Reninha — Decoração de Natal",
         de:"",
         por:"Encomenda no WhatsApp",
@@ -326,7 +335,7 @@
         link:""
       },
       {
-        cat:"3d",
+        cat:"natal",
         nome:"Estrela do Mario — Topo de Árvore",
         de:"",
         por:"Encomenda no WhatsApp",
@@ -335,7 +344,7 @@
         link:""
       },
       {
-        cat:"3d",
+        cat:"natal",
         nome:"Bola de Natal Pomo de Ouro — Harry Potter",
         de:"",
         por:"Encomenda no WhatsApp",
@@ -344,7 +353,7 @@
         link:""
       },
       {
-        cat:"3d",
+        cat:"natal",
         nome:"Bola de Natal Bob-omb — Mario",
         de:"",
         por:"Encomenda no WhatsApp",
@@ -353,7 +362,7 @@
         link:""
       },
       {
-        cat:"3d",
+        cat:"natal",
         nome:"Bola de Natal Estrela da Morte — Star Wars",
         de:"",
         por:"Encomenda no WhatsApp",
@@ -430,7 +439,7 @@
     }
 
     function filtrar(c){
-      ["todos","3d","shopee"].forEach(k=>document.getElementById("btn-"+k).className=k===c?"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300 shadow":"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow");
+      ["todos","3d","natal","shopee"].forEach(k=>document.getElementById("btn-"+k).className=k===c?"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300 shadow":"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow");
       render(c);
     }
 
