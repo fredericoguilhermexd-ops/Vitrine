@@ -1,582 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vitrine Encantada 3D</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    body{
-      font-family:'Lora',serif;
-      background-color:#261409;
-      background-image:
-        repeating-linear-gradient(90deg,#120803 0,#120803 3px,rgba(255,190,130,.08) 3px,rgba(255,190,130,.08) 5px,transparent 5px,transparent 95px),
-        repeating-linear-gradient(90deg,transparent 0,transparent 14px,rgba(0,0,0,.18) 15px,transparent 17px,transparent 38px,rgba(255,180,110,.04) 39px,transparent 41px),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.015 .18' numOctaves='3' seed='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='.24'/%3E%3C/svg%3E"),
-        radial-gradient(circle at top,#3d2110,#160b04);
-    }
-    .taverna{font-family:'Cinzel',serif}
-    .placa{
-      background-color:#4a2812;
-      background-image:
-        repeating-linear-gradient(180deg,transparent 0,transparent 46px,#1a0b03 46px,#1a0b03 49px,rgba(255,200,140,.14) 49px,rgba(255,200,140,.14) 51px),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.16 .02' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.28'/%3E%3C/svg%3E"),
-        linear-gradient(180deg,#5c3317,#2b1507);
-      border:5px solid #1a0b03;
-      box-shadow:inset 0 2px 3px rgba(255,210,160,.25),inset 0 -4px 8px rgba(0,0,0,.85),0 14px 28px rgba(0,0,0,.9);
-    }
-    .parafuso{
-      position:absolute;
-      width:15px;
-      height:15px;
-      border-radius:9999px;
-      background:radial-gradient(circle at 32% 32%,#b8b8b8,#525252 60%,#1f1f1f 100%);
-      border:1.5px solid #171717;
-      box-shadow:0 2px 3px rgba(0,0,0,.95),inset 0 1px 1px rgba(255,255,255,.45);
-      pointer-events:none;
-      z-index:10;
-    }
-    .parafuso::before,.parafuso::after{
-      content:"";
-      position:absolute;
-      top:50%;
-      left:50%;
-      background:#141414;
-      box-shadow:0 0.5px 0 rgba(255,255,255,.25);
-    }
-    .parafuso::before{
-      width:9px;
-      height:2px;
-      transform:translate(-50%,-50%) rotate(-32deg);
-    }
-    .parafuso::after{
-      width:2px;
-      height:9px;
-      transform:translate(-50%,-50%) rotate(-32deg);
-    }
-    .pedra{
-      background-color:#3b3835;
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='turbulence' baseFrequency='.09' numOctaves='4' seed='9'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23c4beb8' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.22'/%3E%3C/svg%3E"),
-        linear-gradient(145deg,#4d4945 0%,#302d2b 55%,#1f1d1c 100%);
-      border:6px solid #57524e;
-      border-top-color:#7d7772;
-      border-left-color:#6b6661;
-      border-right-color:#292624;
-      border-bottom-color:#1c1a19;
-      box-shadow:inset 0 0 0 2px #24211f,inset 0 0 14px rgba(0,0,0,.85),0 12px 24px rgba(0,0,0,.85);
-    }
-
-    .card-produto{transition:transform .25s ease,box-shadow .25s ease}
-    .card-produto:hover{transform:translateY(-4px)}
-    .card-produto img{transition:transform .4s ease}
-    .card-produto:hover img{transform:scale(1.04)}
-    @keyframes surgir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-    .surgir{animation:surgir .5s ease both}
-    html{scroll-behavior:smooth}
-
-    @media (max-width:640px){
-      h1{font-size:2rem!important;line-height:1.05}
-      #grade{grid-template-columns:1fr 1fr!important;gap:12px!important}
-      .placa{padding:18px 14px!important}
-      video{border-radius:12px}
-    }
-    .card-produto:active{transform:scale(.98)}
-
-    /* Abertura encantada: nome com brilho dourado, faiscas subindo e saida suave */
-    #abertura{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 42%,rgba(251,191,36,.22),transparent 42%),radial-gradient(circle at top,#3d2110,#160b04 72%);transition:opacity .75s ease}
-    #abertura.saindo{opacity:0;pointer-events:none}
-    .abertura-nome{font-family:'Cinzel',serif;font-size:clamp(30px,8vw,56px);font-weight:900;line-height:1.12;margin:0;background:linear-gradient(100deg,#92400e 0%,#f59e0b 22%,#fff7cc 50%,#fbbf24 72%,#92400e 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(251,191,36,.55)) drop-shadow(0 3px 2px rgba(0,0,0,.8));animation:abertura-entra .85s ease both,abertura-brilho 1.9s linear infinite;transition:filter .7s ease,transform .7s ease,opacity .7s ease}
-    .abertura-sub{color:#fef3c7;opacity:0;margin-top:10px;font-size:clamp(14px,3.8vw,18px);text-shadow:0 0 12px rgba(251,191,36,.45);animation:abertura-sub .8s ease .35s both;transition:opacity .6s ease,transform .6s ease}
-    #abertura.saindo .abertura-nome{opacity:0;transform:scale(1.06);filter:blur(7px) brightness(1.9) drop-shadow(0 0 30px rgba(251,191,36,.95))}
-    #abertura.saindo .abertura-sub{opacity:0;transform:translateY(8px)}
-    .faisca{position:absolute;bottom:-12px;border-radius:9999px;background:radial-gradient(circle,#fffbe6 0%,#fcd34d 55%,rgba(251,191,36,0) 100%);box-shadow:0 0 10px 2px rgba(251,191,36,.75);opacity:0;pointer-events:none;animation:faisca-sobe linear forwards}
-    @keyframes abertura-entra{from{opacity:0;transform:scale(.94);filter:blur(8px) drop-shadow(0 0 4px rgba(251,191,36,.2))}to{opacity:1;transform:scale(1);filter:blur(0) drop-shadow(0 0 14px rgba(251,191,36,.55)) drop-shadow(0 3px 2px rgba(0,0,0,.8))}}
-    @keyframes abertura-brilho{to{background-position:220% center}}
-    @keyframes abertura-sub{from{opacity:0;transform:translateY(10px)}to{opacity:.95;transform:none}}
-    @keyframes faisca-sobe{0%{opacity:0;transform:translate3d(0,0,0) scale(.7)}18%{opacity:1}82%{opacity:.9}100%{opacity:0;transform:translate3d(var(--deriva,18px),-72vh,0) scale(1.15)}}
-    @media (prefers-reduced-motion:reduce){.abertura-nome,.abertura-sub,.faisca{animation:none}.abertura-sub{opacity:.95}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let's collaborate — simbiose</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(700px 500px at 50% 45%,#1d1830 0%,#0d0d12 65%);
+    font-family:Arial,Helvetica,sans-serif;color:#fff;cursor:none;
+  }
+  .hint{position:fixed;top:28px;left:0;right:0;text-align:center;opacity:.55;font-size:14px;letter-spacing:.04em;pointer-events:none}
+  .stage{position:relative;width:560px;height:360px;display:grid;place-items:center}
+  /* camada gosmenta: bolhas que ligam o botão à seta e se fundem (goo) */
+  svg.goo{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .btn{
+    position:relative;z-index:3;border:0;cursor:none;white-space:nowrap;
+    padding:20px 38px;font-size:21px;font-weight:700;color:#14141a;
+    background:#fff;border-radius:999px;will-change:transform,border-radius;
+    box-shadow:0 10px 34px rgba(0,0,0,.45);
+  }
+  .btn .label{position:relative;z-index:2;display:inline-flex;gap:10px;align-items:center;pointer-events:none}
+  .btn .fill{
+    position:absolute;inset:0;border-radius:inherit;opacity:0;pointer-events:none;
+    background:linear-gradient(120deg,#8b5cf6,#ec4899,#f59e0b);
+  }
+  .btn .arrow{display:inline-block;font-style:normal}
+  /* seta fantasma: é ela que a simbiose puxa (a seta real do sistema fica escondida) */
+  .cursor{
+    position:fixed;left:0;top:0;z-index:10;pointer-events:none;will-change:transform;
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));
+  }
+  .msg{position:fixed;bottom:34px;left:0;right:0;text-align:center;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none}
+  @media (hover:none){ body,.btn{cursor:pointer} .cursor{display:none} }
+</style>
 </head>
-<body class="text-amber-50 min-h-screen flex flex-col justify-between">
-<div id="abertura" role="button" aria-label="Entrar na Vitrine Encantada 3D" title="Toque para entrar">
-  <p class="abertura-nome">Vitrine Encantada 3D</p>
-  <p class="abertura-sub">Peças impressas e pintadas à mão, uma por uma</p>
-</div>
+<body>
+  <div class="hint">aproxime o mouse devagar… o botão sente a seta e puxa ela pra dentro dele</div>
+
+  <div class="stage" id="stage">
+    <svg class="goo" aria-hidden="true">
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
+          <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/>
+        </filter>
+        <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#ec4899"/><stop offset="1" stop-color="#f59e0b"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#goo)" fill="url(#grad)">
+        <circle id="blobBtn" r="0"/><circle id="blob1" r="0"/><circle id="blob2" r="0"/><circle id="blobCursor" r="0"/>
+      </g>
+    </svg>
+
+    <button class="btn" id="btn" type="button">
+      <span class="fill" id="fill"></span>
+      <span class="label">Let's collaborate <i class="arrow" id="arrow">→</i></span>
+    </button>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L9 21 Z" fill="#fff" stroke="#14141a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="msg" id="msg">Vamos colaborar! 🤝</div>
+
 <script>
 (function(){
-  var a=document.getElementById('abertura');
-  if(!a)return;
-  var saiu=false;
-  var calmo=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!calmo){
-    for(var i=0;i<30;i++){
-      var f=document.createElement('span');
-      var tam=3+Math.random()*5;
-      f.className='faisca';
-      f.style.left=(4+Math.random()*92)+'%';
-      f.style.width=tam+'px';
-      f.style.height=tam+'px';
-      f.style.setProperty('--deriva',((Math.random()*56)-28)+'px');
-      f.style.animationDuration=(1.25+Math.random()*1.05)+'s';
-      f.style.animationDelay=(Math.random()*.65)+'s';
-      a.appendChild(f);
-    }
+  var btn=document.getElementById('btn'), fill=document.getElementById('fill'),
+      arrow=document.getElementById('arrow'), cursor=document.getElementById('cursor'),
+      stage=document.getElementById('stage'), msg=document.getElementById('msg');
+  var blobs=['blobBtn','blob1','blob2','blobCursor'].map(function(id){return document.getElementById(id)});
+
+  var mouse={x:innerWidth/2,y:innerHeight/2-220};   // posição real do mouse
+  var ghost={x:mouse.x,y:mouse.y};                  // seta desenhada (a que é puxada)
+  var pos={x:0,y:0}, vel={x:0,y:0};                 // deslocamento do botão (mola)
+  var RADIUS=300;                                    // alcance do campo magnético
+
+  addEventListener('mousemove',function(e){mouse.x=e.clientX;mouse.y=e.clientY});
+  addEventListener('touchmove',function(e){var t=e.touches[0];mouse.x=t.clientX;mouse.y=t.clientY},{passive:true});
+
+  btn.addEventListener('click',function(){
+    msg.style.opacity=1; setTimeout(function(){msg.style.opacity=0},1800);
+    vel.x+=(Math.random()-.5)*6; vel.y-=7;          // pulinho gelatinoso
+  });
+
+  function frame(){
+    var r=btn.getBoundingClientRect(), s=stage.getBoundingClientRect();
+    var cx=r.left+r.width/2-pos.x, cy=r.top+r.height/2-pos.y; // centro de repouso
+    var dx=mouse.x-cx, dy=mouse.y-cy, dist=Math.hypot(dx,dy)||1;
+    var pull=Math.max(0,1-dist/RADIUS);              // 0 longe → 1 encostando
+    var strength=pull*pull*(3-2*pull);               // suaviza (smoothstep)
+
+    /* 1) o botão é atraído pra seta, com mola elástica (volta balançando) */
+    var tx=dx*0.38*strength, ty=dy*0.38*strength;
+    vel.x+=(tx-pos.x)*0.11; vel.y+=(ty-pos.y)*0.11;
+    vel.x*=0.78; vel.y*=0.78; pos.x+=vel.x; pos.y+=vel.y;
+
+    /* 2) ele estica na direção da seta, como membrana viva */
+    var ang=Math.atan2(dy,dx), stretch=1+0.20*strength, squash=1-0.09*strength;
+    btn.style.transform='translate('+pos.x+'px,'+pos.y+'px) rotate('+ang+'rad) scale('+stretch+','+squash+') rotate('+(-ang)+'rad)';
+    var wob=14*strength*Math.sin(performance.now()/130);
+    btn.style.borderRadius='999px 999px 999px 999px / '+(46+wob)+'px '+(46-wob)+'px '+(46+wob)+'px '+(46-wob)+'px';
+    fill.style.opacity=strength.toFixed(3);
+    btn.style.color=strength>0.45?'#fff':'#14141a';
+    arrow.style.transform='translateX('+(7*strength)+'px) rotate('+(-45*strength)+'deg)';
+
+    /* 3) a seta desenhada é PUXADA pra dentro do botão (simbiose):
+          quanto mais perto, mais ela desvia do mouse real rumo ao centro */
+    var bcx=cx+pos.x, bcy=cy+pos.y;
+    var gx=mouse.x+(bcx-mouse.x)*0.45*strength;
+    var gy=mouse.y+(bcy-mouse.y)*0.45*strength;
+    ghost.x+=(gx-ghost.x)*0.22; ghost.y+=(gy-ghost.y)*0.22;
+    var tilt=Math.atan2(bcy-ghost.y,bcx-ghost.x)*strength*0.35;
+    cursor.style.transform='translate('+(ghost.x-3)+'px,'+(ghost.y-2)+'px) rotate('+tilt+'rad) scale('+(1-0.25*strength)+')';
+
+    /* 4) ponte gosmenta ligando botão ↔ seta, fundindo os dois */
+    var pts=[[bcx,bcy,58],[bcx+(ghost.x-bcx)*0.38,bcy+(ghost.y-bcy)*0.38,30],
+             [bcx+(ghost.x-bcx)*0.68,bcy+(ghost.y-bcy)*0.68,20],[ghost.x+8,ghost.y+10,15]];
+    blobs.forEach(function(c,i){
+      c.setAttribute('cx',(pts[i][0]-s.left).toFixed(1));
+      c.setAttribute('cy',(pts[i][1]-s.top).toFixed(1));
+      c.setAttribute('r',(pts[i][2]*strength).toFixed(1));
+    });
+
+    requestAnimationFrame(frame);
   }
-  function sair(){
-    if(saiu)return;
-    saiu=true;
-    a.classList.add('saindo');
-    setTimeout(function(){if(a.parentNode)a.remove()},780);
-  }
-  a.addEventListener('click',sair);
-  a.addEventListener('touchstart',sair,{passive:true});
-  setTimeout(sair,calmo?650:1450);
+  requestAnimationFrame(frame);
 })();
 </script>
-
-  <div>
-    <header class="max-w-4xl mx-auto px-4 pb-6 text-center">
-      <div class="flex justify-center gap-40 sm:gap-72">
-        <div class="w-2.5 h-7 bg-gradient-to-b from-zinc-900 via-zinc-500 to-zinc-800 border-x border-zinc-950"></div>
-        <div class="w-2.5 h-7 bg-gradient-to-b from-zinc-900 via-zinc-500 to-zinc-800 border-x border-zinc-950"></div>
-      </div>
-      <div class="placa rounded-xl px-6 py-6 max-w-2xl mx-auto relative">
-        <span class="parafuso top-2.5 left-2.5"></span>
-        <span class="parafuso top-2.5 right-2.5"></span>
-        <span class="parafuso bottom-2.5 left-2.5"></span>
-        <span class="parafuso bottom-2.5 right-2.5"></span>
-        <p class="taverna text-xs tracking-widest text-amber-300 drop-shadow">Peças impressas e pintadas à mão, uma por uma</p>
-        <h1 class="taverna text-3xl sm:text-5xl font-black text-amber-300 mt-1 drop-shadow-[0_3px_2px_rgba(0,0,0,.95)]">Vitrine Encantada 3D</h1>
-        <p class="text-amber-100/90 text-sm mt-2 drop-shadow">Feito em família no Rio de Janeiro • Envio para todo o Brasil</p>
-      <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <a href="#grade" style="background:#b45309;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none">Ver peças e encomendar</a>
-        <a href="https://www.instagram.com/vitrine.encantada3d" target="_blank" style="border:2px solid #b45309;color:#fcd34d;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none">Instagram da loja</a>
-      </div>
-
-      </div>
-      <div class="flex flex-wrap justify-center gap-2 mt-6">
-        <button type="button" onclick="filtrar('todos')" id="btn-todos" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300 shadow">Todos</button>
-        <button type="button" onclick="filtrar('3d')" id="btn-3d" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow">Forja 3D</button>
-        <button type="button" onclick="filtrar('natal')" id="btn-natal" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow">Natal</button>
-        <button type="button" onclick="filtrar('shopee')" id="btn-shopee" class="taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow">Achadinhos Shopee</button>
-      </div>
-    </header>
-
-
-    <!-- Banner Superior de Destaque / Afiliado -->
-    <section class="max-w-5xl mx-auto px-4 mb-6">
-      <a id="banner-link" href="#" target="_blank" class="placa rounded-xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 hover:brightness-110 transition relative">
-        <span class="parafuso top-2 left-2"></span>
-        <span class="parafuso top-2 right-2"></span>
-        <span class="parafuso bottom-2 left-2"></span>
-        <span class="parafuso bottom-2 right-2"></span>
-        <span id="banner-tag" class="taverna text-[10px] tracking-wider uppercase px-2 py-0.5 rounded bg-amber-600 text-white border border-amber-300 font-bold"></span>
-        <div class="text-center sm:text-left flex-1">
-          <p id="banner-tit" class="taverna text-sm sm:text-base font-bold text-amber-200"></p>
-          <p id="banner-sub" class="text-xs text-amber-100/85 mt-0.5"></p>
-        </div>
-        <span id="banner-btn" class="taverna text-xs font-bold px-4 py-2 rounded-lg bg-orange-700 text-white border-2 border-orange-400 whitespace-nowrap"></span>
-      </a>
-    </section>
-
-    <main class="max-w-5xl mx-auto px-4 pb-10">
-      <div id="grade" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
-    </main>
-
-    <!-- Seção Quem Somos + Encomendas Personalizadas -->
-    <section class="max-w-5xl mx-auto px-4 pb-8">
-      <div class="placa rounded-xl p-6 sm:p-8 relative text-center max-w-3xl mx-auto">
-        <span class="parafuso top-2.5 left-2.5"></span>
-        <span class="parafuso top-2.5 right-2.5"></span>
-        <span class="parafuso bottom-2.5 left-2.5"></span>
-        <span class="parafuso bottom-2.5 right-2.5"></span>
-        <p class="taverna text-xs tracking-widest text-amber-300 uppercase">🛡️ Nossa História • Quem Somos 🛡️</p>
-        <h2 class="taverna text-xl sm:text-2xl font-bold text-amber-200 mt-1">Feito em Família, Pensando na Nossa Princesa</h2>
-        <p class="text-sm sm:text-base text-amber-100/90 mt-3 leading-relaxed">
-          A <strong>Vitrine Encantada 3D</strong> nasceu de um sonho simples e cheio de propósito: como pai e mãe, eu e minha esposa decidimos investir na nossa impressora 3D para construir uma renda extra que nos permita viver das nossas vendas sem precisar passar o dia longe da nossa princesa.
-        </p>
-        <p class="text-sm sm:text-base text-amber-100/90 mt-2.5 leading-relaxed">
-          Cada peça que sai daqui — da impressão ao acabamento pintado à mão — é feita em casa com cuidado, para que possamos acompanhar cada passo e cada sorriso do crescimento dela de perto.
-        </p>
-        <div class="mt-5 pt-4 border-t border-amber-900/80">
-          <p class="taverna text-sm font-bold text-amber-300">💡 Tem alguma ideia para imprimir em 3D?</p>
-          <p class="text-xs sm:text-sm text-amber-100/90 mt-1">
-            Fala com a gente! Seja um personagem, chaveiro, suporte ou presente especial, a gente analisa o projeto e vê como imprimir para você.
-          </p>
-          <a id="ideia-link" href="#" target="_blank" class="taverna inline-block mt-3 px-5 py-2.5 rounded-lg text-xs font-bold bg-emerald-700 text-white border-2 border-emerald-400 hover:brightness-110 transition">
-            💬 Mandar Minha Ideia no WhatsApp
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Como comprar -->
-    <section class="max-w-5xl mx-auto px-4 pb-8">
-      <div class="placa rounded-xl p-6 sm:p-8 relative max-w-3xl mx-auto">
-        <span class="parafuso top-2.5 left-2.5"></span>
-        <span class="parafuso top-2.5 right-2.5"></span>
-        <span class="parafuso bottom-2.5 left-2.5"></span>
-        <span class="parafuso bottom-2.5 right-2.5"></span>
-        <p class="taverna text-xs tracking-widest text-amber-300 uppercase text-center">🛒 Como comprar 🛒</p>
-        <h2 class="taverna text-xl sm:text-2xl font-bold text-amber-200 mt-1 text-center">Simples de comprar</h2>
-        <ol class="text-sm sm:text-base text-amber-100/90 mt-4 leading-relaxed list-none space-y-3">
-          <li><strong class="text-amber-300">1. Escolha a peça</strong> — toque na escultura para ver fotos, tamanho e preço. A grande (13 x 14 cm) e a pequena (7 x 9 cm) são peças únicas, com 1 unidade em estoque cada.</li>
-          <li><strong class="text-amber-300">2. Compre no Mercado Livre ou peça no WhatsApp</strong> — na escultura grande, use o botão “Comprar no Mercado Livre”. No Mercado Livre, o frete é calculado na hora da compra. Se preferir, ou para a peça pequena, peça pelo WhatsApp e a gente combina o envio ou a retirada no Rio.</li>
-          <li><strong class="text-amber-300">3. Feita sob encomenda</strong> — cada peça é impressa e pintada à mão. O prazo final de entrega inclui o tempo de produção (impressão + pintura) + o envio. Enviamos bem embalado para todo o Brasil.</li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Banner Parceiro (Zêu Cachaça Artesanal) -->
-    <section class="max-w-5xl mx-auto px-4 pb-14">
-      <a id="cachaca-link" href="#" target="_blank" class="placa rounded-xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 hover:brightness-110 transition relative">
-        <span class="parafuso top-2 left-2"></span>
-        <span class="parafuso top-2 right-2"></span>
-        <span class="parafuso bottom-2 left-2"></span>
-        <span class="parafuso bottom-2 right-2"></span>
-        <span class="taverna text-[10px] tracking-wider uppercase px-2 py-0.5 rounded bg-amber-800 text-amber-200 border border-amber-500 font-bold">🥃 Seleção Parceira</span>
-        <div class="text-center sm:text-left flex-1">
-          <p class="taverna text-sm sm:text-base font-bold text-amber-300">Zêu Cachaça Artesanal • Seleção Especial de Minas</p>
-          <p class="text-xs text-amber-100/85 mt-0.5">Rótulos artesanais selecionados direto da fonte. Chame no WhatsApp para conhecer as opções!</p>
-        </div>
-        <span class="taverna text-xs font-bold px-4 py-2 rounded-lg bg-emerald-700 text-white border-2 border-emerald-400 whitespace-nowrap">Chamar no WhatsApp</span>
-      </a>
-    </section>
-  </div>
-
-  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this)fechar()">
-    <div class="pedra rounded-xl max-w-lg w-full overflow-hidden my-auto">
-      <div class="relative h-60 bg-zinc-950 border-b-4 border-stone-700">
-        <img id="m-img" src="" class="w-full h-full object-contain">
-        <button type="button" onclick="fechar()" class="absolute top-3 right-3 bg-stone-900 text-amber-200 w-9 h-9 rounded-lg font-bold border border-stone-600">✕</button>
-        <button type="button" id="m-prev" onclick="foto(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-stone-900 text-amber-300 w-9 h-9 rounded-lg border border-stone-600 font-bold">‹</button>
-        <button type="button" id="m-next" onclick="foto(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-stone-900 text-amber-300 w-9 h-9 rounded-lg border border-stone-600 font-bold">›</button>
-        <span id="m-cont" class="hidden absolute bottom-2 right-2 text-xs bg-stone-950 px-2 py-1 rounded border border-stone-600"></span>
-      </div>
-      <div class="p-5">
-        <h2 id="m-tit" class="taverna text-xl font-bold text-amber-50"></h2>
-        <div id="m-pre" class="mt-1"></div>
-        <p id="m-desc" class="text-sm text-stone-200 mt-3 whitespace-pre-line bg-stone-950/60 p-3 rounded border border-stone-700"></p>
-
-        <div id="box-frete" class="mt-3 bg-stone-950/75 p-3.5 rounded-lg border border-stone-700">
-          <p class="taverna text-xs font-bold text-amber-300 mb-1">📦 Prazo & Forma de Entrega</p>
-          <p class="text-[11px] text-amber-200/90 bg-amber-950/50 border border-amber-800/70 rounded px-2.5 py-1.5 mb-2.5">
-            ⏳ Peça feita sob encomenda: o prazo final de entrega inclui o <strong>tempo de impressão e acabamento</strong> + envio.
-          </p>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="opt-local" onclick="setEntrega('local')" class="py-2 px-2 rounded text-xs font-bold border border-amber-400 bg-amber-700 text-white">🤝 Rio / Retirada</button>
-            <button type="button" id="opt-correios" onclick="setEntrega('correios')" class="py-2 px-2 rounded text-xs font-bold border border-stone-600 bg-stone-800 text-stone-300">🚚 Enviar p/ Longe</button>
-          </div>
-          <div id="area-cep" class="hidden mt-3">
-            <label class="block text-xs text-stone-300 mb-1">Digite seu CEP para cotarmos o frete:</label>
-            <input type="text" id="input-cep" maxlength="9" oninput="atualizarLinkModal()" placeholder="Ex: 01001-000" class="w-full px-3 py-2 rounded bg-stone-900 border border-stone-600 text-amber-100 text-sm focus:outline-none focus:border-amber-400">
-            <p class="text-[11px] text-stone-400 mt-1">Enviamos bem embalado via Correios/Transportadora para todo o Brasil.</p>
-          </div>
-        </div>
-
-        <a id="m-btn" href="#" target="_blank" class="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2"></a>
-        <a id="m-btn2" href="#" target="_blank" class="taverna hidden w-full text-center py-2.5 px-4 rounded-lg font-bold text-xs mt-2 text-white border-2"></a>
-      </div>
-    </div>
-  </div>
-
-  <footer class="placa border-x-0 border-b-0 py-4 text-center text-xs text-amber-200/85">
-    <p class="taverna text-amber-300 font-bold">Vitrine Encantada 3D • Rio de Janeiro • Envio Nacional</p>
-  </footer>
-
-  <script>
-    const ZAP="5521971077122";
-
-    /* Edite aqui o banner superior de destaque */
-    const BANNER={
-      tag:"🔥 Destaque da Vitrine",
-      titulo:"Console Retrô R36S com milhares de clássicos no bolso!",
-      subtitulo:"Clique para conferir o preço promocional e cupons ativos na Shopee.",
-      botao:"Conferir Oferta",
-      link:"https://s.shopee.com.br/5qAAxjwgQK"
-    };
-
-    const itens=[
-      {
-        cat:"3d",
-        nome:"Réplica da Estátua WoW Forever — Anão Caçador e Urso, Pintada à Mão (Grande)",
-        de:"R$ 105,00",
-        por:"R$ 85,00",
-        imgs:["IMG-20261217-WA0882.jpg","IMG-20261217-WA4523.jpg"],
-        desc:"• Réplica artesanal da estátua oficial da Collector\u0027s Edition do WoW Forever: o anão caçador com rifle ao lado do urso fiel, das montanhas nevadas de Dun Morogh, cena da cinemática clássica de 2004\n• A oficial tem 20,2 cm, acabamento bronze e custa cerca de US$ 141,75 lá fora; esta é impressa em 3D e pintada à mão aqui no Brasil\n• Peça robusta impressa em PETG de alta resistência (142g)\n• Pintura artesanal detalhada, acabamento dourado\n• Tamanho: 13 cm de altura x 14 cm de largura\n• Estoque: 1 unidade — Última em estoque!\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de impressão e pintura + transporte.",
-        link:"",
-        ml:"https://produto.mercadolivre.com.br/MLB-5680150227-escultura-ano-cacador-urso-wow-3d-pintada-dourado-_JM",
-        tamanho:"13 cm de altura x 14 cm de largura",
-        estoque:1
-      },
-      {
-        cat:"3d",
-        nome:"Escultura Anão Caçador com Urso WoW 3D Pintada — Pequeno",
-        de:"R$ 75,00",
-        por:"R$ 55,00",
-        imgs:["IMG-20261217-WA6816.jpg","IMG-20261217-WA7778.jpg"],
-        desc:"• Escultura Anão Caçador com Urso — Classic WOW, da capa clássica de 2004\n• Impressão 3D em PETG resistente (46g)\n• Pintura manual artesanal com acabamento dourado\n• Tamanho: 7 cm de altura x 9 cm de largura\n• Estoque: 1 unidade — Última em estoque!\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de impressão e pintura + transporte.",
-        link:"",
-        ml:"",
-        pedirLinkML:true,
-        tamanho:"7 cm de altura x 9 cm de largura",
-        estoque:1
-      },
-      {
-        cat:"3d",
-        nome:"Mini Jesus Estilo Amigurumi (Crochê 3D)",
-        de:"R$ 45,00",
-        por:"R$ 35,00",
-        imgs:["handy_1796130570033.jpg"],
-        desc:"• Impressão 3D multicolorida com textura realista de crochê/amigurumi\n• Peça delicada ideal para decoração, mesa ou presente especial\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de produção + transporte.",
-        link:""
-      },
-      {
-        cat:"3d",
-        nome:"Chaveiro Mini Game Retrô",
-        de:"R$ 20,00",
-        por:"R$ 15,00",
-        imgs:["IMG_20261201_094839961.jpg"],
-        desc:"• Chaveiro impresso em 3D multicolorido\n• Acabamento detalhado estilo console portátil clássico\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de produção + transporte.",
-        link:""
-      },
-      {
-        cat:"3d",
-        nome:"Soot Sprites — Studio Ghibli",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["soot-sprites.jpg"],
-        desc:"• Criaturinhas fofas e cheias de fuligem, diretamente do Studio Ghibli\n• Impressão 3D pra morar na sua estante\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"3d",
-        nome:"T-Rex Esqueleto",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["trex-esqueleto.jpg"],
-        desc:"• Extinto, mas cheio de estilo\n• T-Rex esqueleto em impressão 3D\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"3d",
-        nome:"Incensário Alien",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["incensario-alien.jpg"],
-        desc:"• Ele veio em paz... e pra relaxar\n• Incensário alien em impressão 3D\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"3d",
-        nome:"Par de Quadros de Flores Vazados",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["quadros-flores.jpg"],
-        desc:"• Delicadeza pra sua parede\n• Par de quadros de flores vazados em impressão 3D\n• 23 cm de altura e 2 mm de espessura\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"natal",
-        nome:"Papai Noel — Decoração de Natal",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["papai-noel.jpg"],
-        desc:"• HO HO HO\n• Decoração de Natal em impressão 3D, com carinha feita à mão\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"natal",
-        nome:"Reninha — Decoração de Natal",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["reninha.jpg"],
-        desc:"• Uma reninha pra chamar de sua\n• Decoração de Natal em impressão 3D, com carinha feita à mão\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"natal",
-        nome:"Estrela do Mario — Topo de Árvore",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["estrela-mario.jpg"],
-        desc:"• A estrela que faltava no topo da sua árvore\n• Estrela do Mario em impressão 3D, pintada à mão\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"natal",
-        nome:"Bola de Natal Pomo de Ouro — Harry Potter",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["bola-pomo-ouro.jpg"],
-        desc:"• Sua árvore, suas regras\n• Bola de Natal pomo de ouro em impressão 3D\n• Pra quem vive esperando a carta de Hogwarts\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"natal",
-        nome:"Bola de Natal Bob-omb — Mario",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["bola-bobomb.jpg"],
-        desc:"• Sua árvore, suas regras\n• Bola de Natal Bob-omb em impressão 3D\n• Direto do mundo do Mario pra sua árvore\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"natal",
-        nome:"Bola de Natal Estrela da Morte — Star Wars",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["bola-estrela-morte.jpg"],
-        desc:"• Sua árvore, suas regras\n• Bola de Natal da Estrela da Morte em impressão 3D\n• Pra um Natal de outra galáxia\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"3d",
-        nome:"Chaveiros Geek — Gomu Gomu, Tordo, D20, Leão da Aliança e Salsicha",
-        de:"",
-        por:"Encomenda no WhatsApp",
-        imgs:["chaveiros.jpg"],
-        desc:"• Chaveiros em impressão 3D: Gomu Gomu, tordo, D20, leão da Aliança e cachorrinho salsicha articulado\n• Escolhe seu favorito\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
-        link:""
-      },
-      {
-        cat:"shopee",
-        nome:"Mini Game Portátil R36S Retrô",
-        de:"",
-        por:"Conferir oferta na Shopee",
-        imgs:["17yw4sg-11134201-7rffj-m3b1h2theljx0b.jpg","pwdcasg-11134201-7rfey-m3b1gsewmr6vb3.jpg","3la4fsg-11134201-7rfgp-m3b1goe2inog33.jpg"],
-        desc:"• Processador RK3326 (1,5 GHz / 64 bits) para clássicos 2D e 3D\n• Duplo joystick analógico + botões traseiros L1/L2/R1/R2\n• Bateria de 3500 mAh (até 6 horas de jogo)\n• Compra segura com entrega oficial pela Shopee.",
-        link:"https://s.shopee.com.br/5qAAxjwgQK"
-      },
-      {
-        cat:"shopee",
-        nome:"Achadinho Especial da Vitrine",
-        de:"",
-        por:"Conferir oferta na Shopee",
-        imgs:["no_markReactNative-snapshot-image.png","no_markReactNative-snapshot-image_0.png","no_markReactNative-snapshot-image_1.png"],
-        desc:"• Item selecionado com ótimo custo-benefício\n• Confira fotos reais e detalhes na galeria\n• Compra segura com entrega oficial pela Shopee.",
-        link:"https://s.shopee.com.br/4VenOr2aPq"
-      }
-    ];
-    let sel=null,idxF=0,modoEntrega="local";
-
-    document.getElementById("banner-tag").textContent=BANNER.tag;
-    document.getElementById("banner-tit").textContent=BANNER.titulo;
-    document.getElementById("banner-sub").textContent=BANNER.subtitulo;
-    document.getElementById("banner-btn").textContent=BANNER.botao;
-    document.getElementById("banner-link").href=BANNER.link;
-    document.getElementById("ideia-link").href="https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim pela Vitrine Encantada 3D e tenho uma ideia personalizada para imprimir em 3D!");
-    document.getElementById("cachaca-link").href="https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim pela Vitrine Encantada 3D e fiquei interessado na Zêu Cachaça Artesanal!");
-
-    function zapUrl(i,extra=""){
-      return i.link||"https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim pela Vitrine Encantada 3D e tenho interesse em: "+i.nome+" ("+i.por+")"+extra);
-    }
-
-    // WhatsApp pedindo o link do Mercado Livre (usado pela peça pequena, que ainda não tem link publicado)
-    function zapPedirLinkML(i){
-      return "https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim pela Vitrine Encantada 3D e tenho interesse em: "+i.nome+" ("+i.por+"). Poderia me mandar o link do Mercado Livre para comprar?");
-    }
-
-    function render(f){
-      const g=document.getElementById("grade");g.innerHTML="";
-      itens.forEach((i,x)=>{
-        if(f!=="todos"&&i.cat!==f)return;
-        const sh=i.cat==="shopee";
-        const pr=i.de?'<span class="text-xs text-stone-400 line-through block">De '+i.de+'</span><span class="text-emerald-400 font-bold text-xl">Por '+i.por+'</span>':'<span class="text-amber-400 font-bold text-lg">'+i.por+'</span>';
-        const fotosTag=i.imgs.length>1?'<span class="absolute bottom-2 right-2 text-xs bg-stone-950/90 text-amber-200 px-2 py-0.5 rounded border border-stone-600">📷 +'+ (i.imgs.length-1) +'</span>':'';
-        const prazoTag=sh?'':'<p class="text-[11px] text-amber-300/80 mt-2">⏳ Sob encomenda (prazo inclui produção + envio)</p>';
-        const infoTag=i.tamanho?'<p class="text-[11px] text-amber-200/90 mt-1">📏 '+i.tamanho+'</p>':'';
-        const estoqueTag=i.estoque===1?'<p class="text-[11px] text-red-300 font-bold mt-1">⚠️ Última em estoque! (1 unidade)</p>':'';
-        g.innerHTML+='<div class="pedra rounded-xl overflow-hidden flex flex-col justify-between"><div><div onclick="abrir('+x+')" class="relative h-52 bg-stone-950 border-b-4 border-stone-700 cursor-pointer"><img src="'+i.imgs[0]+'" class="w-full h-full object-cover"><span class="taverna absolute top-3 left-3 text-xs font-bold px-2 py-1 rounded bg-stone-950/90 text-amber-300 border border-stone-600">'+(sh?"Shopee":"Forja 3D")+'</span>'+(i.de?'<span class="taverna absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded bg-emerald-700 border border-emerald-400">OFERTA</span>':'')+fotosTag+'</div><div class="p-4"><h2 class="taverna font-bold text-lg text-amber-50">'+i.nome+'</h2><div class="mt-2 bg-stone-950/60 px-3 py-2 rounded border border-stone-700">'+pr+'</div>'+infoTag+estoqueTag+prazoTag+'</div></div><div class="p-4 pt-0 flex flex-col gap-2"><button type="button" onclick="abrir('+x+')" class="taverna w-full py-2 rounded-lg font-bold text-xs bg-stone-800 text-amber-200 border-2 border-stone-600">'+(sh?"🔍 Veja mais fotos e detalhes":"🔍 Veja mais / Calcular Frete")+'</button> '+(sh
-            ? '<a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 bg-orange-700 border-orange-400">Ver na Shopee</a>'
-            : i.ml
-              ? '<a href="'+i.ml+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 bg-[#3483fa] border-blue-300">🛒 Comprar no Mercado Livre</a><a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2 rounded-lg font-bold text-xs text-white border-2 bg-emerald-700 border-emerald-400">Encomendar no WhatsApp</a>'
-              : i.pedirLinkML
-                ? '<a href="'+zapPedirLinkML(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 bg-[#3483fa] border-blue-300">🛒 Mercado Livre — pedir link no WhatsApp</a><a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2 rounded-lg font-bold text-xs text-white border-2 bg-emerald-700 border-emerald-400">Encomendar no WhatsApp</a>'
-              : '<a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 bg-emerald-700 border-emerald-400">Encomendar no WhatsApp</a>'
-          )+'</div></div>';
-      });
-    }
-
-    function filtrar(c){
-      ["todos","3d","natal","shopee"].forEach(k=>document.getElementById("btn-"+k).className=k===c?"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300 shadow":"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow");
-      render(c);
-    }
-
-    function abrir(x){
-      sel=itens[x];idxF=0;const sh=sel.cat==="shopee";
-      document.getElementById("m-tit").textContent=sel.nome;
-      document.getElementById("m-desc").textContent=sel.desc;
-      document.getElementById("m-pre").innerHTML=sel.de?'<span class="text-xs text-stone-400 line-through mr-2">De '+sel.de+'</span><span class="text-emerald-400 font-bold text-2xl">Por '+sel.por+'</span>':'<span class="text-amber-400 font-bold text-xl">'+sel.por+'</span>';
-      document.getElementById("box-frete").classList.toggle("hidden",sh);
-      document.getElementById("input-cep").value="";
-      setEntrega("local");
-      verFoto();
-      document.getElementById("modal").classList.remove("hidden");
-    }
-
-    function setEntrega(tipo){
-      modoEntrega=tipo;
-      const isC=tipo==="correios";
-      document.getElementById("opt-local").className=isC?"py-2 px-2 rounded text-xs font-bold border border-stone-600 bg-stone-800 text-stone-300":"py-2 px-2 rounded text-xs font-bold border border-amber-400 bg-amber-700 text-white";
-      document.getElementById("opt-correios").className=isC?"py-2 px-2 rounded text-xs font-bold border border-amber-400 bg-amber-700 text-white":"py-2 px-2 rounded text-xs font-bold border border-stone-600 bg-stone-800 text-stone-300";
-      document.getElementById("area-cep").classList.toggle("hidden",!isC);
-      atualizarLinkModal();
-    }
-
-    function atualizarLinkModal(){
-      const sh=sel.cat==="shopee";
-      const b=document.getElementById("m-btn");
-      const b2=document.getElementById("m-btn2");
-      b2.classList.add("hidden");
-      if(sh){
-        b.href=sel.link;
-        b.textContent="Comprar na Shopee";
-        b.className="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 bg-orange-700 border-orange-400";
-        return;
-      }
-      const cep=document.getElementById("input-cep").value.trim();
-      const extra=modoEntrega==="correios"
-        ?(cep?" | Entrega: Envio para o CEP "+cep:" | Entrega: Preciso cotar frete para envio")
-        :" | Entrega: Retirada / Rio de Janeiro";
-      if(sel.ml){
-        // Escultura grande: Mercado Livre é o botão principal; WhatsApp fica como secundário.
-        b.href=sel.ml;
-        b.textContent="🛒 Comprar no Mercado Livre";
-        b.className="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 bg-[#3483fa] border-blue-300";
-        b2.href=zapUrl(sel,extra);
-        b2.textContent=modoEntrega==="correios"?"Cotar Frete e Pedir no WhatsApp":"Encomendar no WhatsApp";
-        b2.className="taverna block w-full text-center py-2.5 px-4 rounded-lg font-bold text-xs mt-2 text-white border-2 bg-emerald-700 border-emerald-400";
-        b2.classList.remove("hidden");
-        return;
-      }
-      if(sel.pedirLinkML){
-        // Escultura pequena: ainda sem link do Mercado Livre publicado — o botão pede o link no WhatsApp.
-        b.href=zapPedirLinkML(sel);
-        b.textContent="🛒 Mercado Livre — pedir link no WhatsApp";
-        b.className="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 bg-[#3483fa] border-blue-300";
-        b2.href=zapUrl(sel,extra);
-        b2.textContent=modoEntrega==="correios"?"Cotar Frete e Pedir no WhatsApp":"Encomendar no WhatsApp";
-        b2.className="taverna block w-full text-center py-2.5 px-4 rounded-lg font-bold text-xs mt-2 text-white border-2 bg-emerald-700 border-emerald-400";
-        b2.classList.remove("hidden");
-        return;
-      }
-      b.href=zapUrl(sel,extra);
-      b.textContent=modoEntrega==="correios"?"Cotar Frete e Pedir no WhatsApp":"Encomendar no WhatsApp";
-      b.className="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 bg-emerald-700 border-emerald-400";
-    }
-
-    function verFoto(){
-      const t=sel.imgs.length;document.getElementById("m-img").src=sel.imgs[idxF];
-      document.getElementById("m-prev").classList.toggle("hidden",t<=1);
-      document.getElementById("m-next").classList.toggle("hidden",t<=1);
-      const c=document.getElementById("m-cont");c.classList.toggle("hidden",t<=1);c.textContent=(idxF+1)+" / "+t;
-    }
-    function foto(d){idxF=(idxF+d+sel.imgs.length)%sel.imgs.length;verFoto()}
-    function fechar(){document.getElementById("modal").classList.add("hidden")}
-    render("todos");
-  </script>
 </body>
 </html>
