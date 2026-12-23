@@ -304,4 +304,368 @@
     <!-- Como comprar -->
     <section class="max-w-5xl mx-auto px-4 pb-8">
       <div class="placa rounded-xl p-6 sm:p-8 relative max-w-3xl mx-auto">
-        <span class="par
+        <span class="parafuso top-2.5 left-2.5"></span>
+        <span class="parafuso top-2.5 right-2.5"></span>
+        <span class="parafuso bottom-2.5 left-2.5"></span>
+        <span class="parafuso bottom-2.5 right-2.5"></span>
+        <p class="taverna text-xs tracking-widest text-amber-300 uppercase text-center">🛒 Como comprar 🛒</p>
+        <h2 class="taverna text-xl sm:text-2xl font-bold text-amber-200 mt-1 text-center">Simples de comprar</h2>
+        <ol class="text-sm sm:text-base text-amber-100/90 mt-4 leading-relaxed list-none space-y-3">
+          <li><strong class="text-amber-300">1. Escolha a peça</strong> — toque na escultura para ver fotos, tamanho e preço. A grande (13 x 14 cm) e a pequena (7 x 9 cm) são peças únicas, com 1 unidade em estoque cada.</li>
+          <li><strong class="text-amber-300">2. Compre no Mercado Livre ou peça no WhatsApp</strong> — na escultura grande, use o botão “Comprar no Mercado Livre”. No Mercado Livre, o frete é calculado na hora da compra. Se preferir, ou para a peça pequena, peça pelo WhatsApp e a gente combina o envio ou a retirada no Rio.</li>
+          <li><strong class="text-amber-300">3. Feita sob encomenda</strong> — cada peça é impressa e pintada à mão. O prazo final de entrega inclui o tempo de produção (impressão + pintura) + o envio. Enviamos bem embalado para todo o Brasil.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Banner Parceiro (Zêu Cachaça Artesanal) -->
+    <section class="max-w-5xl mx-auto px-4 pb-14">
+      <a id="cachaca-link" href="#" target="_blank" class="placa rounded-xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 hover:brightness-110 transition relative">
+        <span class="parafuso top-2 left-2"></span>
+        <span class="parafuso top-2 right-2"></span>
+        <span class="parafuso bottom-2 left-2"></span>
+        <span class="parafuso bottom-2 right-2"></span>
+        <span class="taverna text-[10px] tracking-wider uppercase px-2 py-0.5 rounded bg-amber-800 text-amber-200 border border-amber-500 font-bold">🥃 Seleção Parceira</span>
+        <div class="text-center sm:text-left flex-1">
+          <p class="taverna text-sm sm:text-base font-bold text-amber-300">Zêu Cachaça Artesanal • Seleção Especial de Minas</p>
+          <p class="text-xs text-amber-100/85 mt-0.5">Rótulos artesanais selecionados direto da fonte. Chame no WhatsApp para conhecer as opções!</p>
+        </div>
+        <span class="taverna text-xs font-bold px-4 py-2 rounded-lg bg-emerald-700 text-white border-2 border-emerald-400 whitespace-nowrap">Chamar no WhatsApp</span>
+      </a>
+    </section>
+  </div>
+
+  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this)fechar()">
+    <div class="pedra rounded-xl max-w-lg w-full overflow-hidden my-auto">
+      <div class="relative h-60 bg-zinc-950 border-b-4 border-stone-700">
+        <img id="m-img" src="" class="w-full h-full object-contain">
+        <button type="button" onclick="fechar()" class="absolute top-3 right-3 bg-stone-900 text-amber-200 w-9 h-9 rounded-lg font-bold border border-stone-600">✕</button>
+        <button type="button" id="m-prev" onclick="foto(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-stone-900 text-amber-300 w-9 h-9 rounded-lg border border-stone-600 font-bold">‹</button>
+        <button type="button" id="m-next" onclick="foto(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-stone-900 text-amber-300 w-9 h-9 rounded-lg border border-stone-600 font-bold">›</button>
+        <span id="m-cont" class="hidden absolute bottom-2 right-2 text-xs bg-stone-950 px-2 py-1 rounded border border-stone-600"></span>
+      </div>
+      <div class="p-5">
+        <h2 id="m-tit" class="taverna text-xl font-bold text-amber-50"></h2>
+        <div id="m-pre" class="mt-1"></div>
+        <p id="m-desc" class="text-sm text-stone-200 mt-3 whitespace-pre-line bg-stone-950/60 p-3 rounded border border-stone-700"></p>
+
+        <div id="box-frete" class="mt-3 bg-stone-950/75 p-3.5 rounded-lg border border-stone-700">
+          <p class="taverna text-xs font-bold text-amber-300 mb-1">📦 Prazo & Forma de Entrega</p>
+          <p class="text-[11px] text-amber-200/90 bg-amber-950/50 border border-amber-800/70 rounded px-2.5 py-1.5 mb-2.5">
+            ⏳ Peça feita sob encomenda: o prazo final de entrega inclui o <strong>tempo de impressão e acabamento</strong> + envio.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="opt-local" onclick="setEntrega('local')" class="py-2 px-2 rounded text-xs font-bold border border-amber-400 bg-amber-700 text-white">🤝 Rio / Retirada</button>
+            <button type="button" id="opt-correios" onclick="setEntrega('correios')" class="py-2 px-2 rounded text-xs font-bold border border-stone-600 bg-stone-800 text-stone-300">🚚 Enviar p/ Longe</button>
+          </div>
+          <div id="area-cep" class="hidden mt-3">
+            <label class="block text-xs text-stone-300 mb-1">Digite seu CEP para cotarmos o frete:</label>
+            <input type="text" id="input-cep" maxlength="9" oninput="atualizarLinkModal()" placeholder="Ex: 01001-000" class="w-full px-3 py-2 rounded bg-stone-900 border border-stone-600 text-amber-100 text-sm focus:outline-none focus:border-amber-400">
+            <p class="text-[11px] text-stone-400 mt-1">Enviamos bem embalado via Correios/Transportadora para todo o Brasil.</p>
+          </div>
+        </div>
+
+        <a id="m-btn" href="#" target="_blank" class="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2"></a>
+        <a id="m-btn2" href="#" target="_blank" class="taverna hidden w-full text-center py-2.5 px-4 rounded-lg font-bold text-xs mt-2 text-white border-2"></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="placa border-x-0 border-b-0 py-4 text-center text-xs text-amber-200/85">
+    <p class="taverna text-amber-300 font-bold">Vitrine Encantada 3D • Rio de Janeiro • Envio Nacional</p>
+  </footer>
+
+  <script>
+    const ZAP="5521971077122";
+
+    /* Edite aqui o banner superior de destaque */
+    const BANNER={
+      tag:"🔥 Destaque da Vitrine",
+      titulo:"Console Retrô R36S com milhares de clássicos no bolso!",
+      subtitulo:"Clique para conferir o preço promocional e cupons ativos na Shopee.",
+      botao:"Conferir Oferta",
+      link:"https://s.shopee.com.br/5qAAxjwgQK"
+    };
+
+    const itens=[
+      {
+        cat:"3d",
+        nome:"Réplica da Estátua WoW Forever — Anão Caçador e Urso, Pintada à Mão (Grande)",
+        de:"R$ 105,00",
+        por:"R$ 85,00",
+        imgs:["https://vitrineencantada3d.vercel.app/IMG-20261217-WA0882.jpg","https://vitrineencantada3d.vercel.app/IMG-20261217-WA4523.jpg"],
+        desc:"• Réplica artesanal da estátua oficial da Collector\u0027s Edition do WoW Forever: o anão caçador com rifle ao lado do urso fiel, das montanhas nevadas de Dun Morogh, cena da cinemática clássica de 2004\n• A oficial tem 20,2 cm, acabamento bronze e custa cerca de US$ 141,75 lá fora; esta é impressa em 3D e pintada à mão aqui no Brasil\n• Peça robusta impressa em PETG de alta resistência (142g)\n• Pintura artesanal detalhada, acabamento dourado\n• Tamanho: 13 cm de altura x 14 cm de largura\n• Estoque: 1 unidade — Última em estoque!\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de impressão e pintura + transporte.",
+        link:"",
+        ml:"https://produto.mercadolivre.com.br/MLB-5680150227-escultura-ano-cacador-urso-wow-3d-pintada-dourado-_JM",
+        tamanho:"13 cm de altura x 14 cm de largura",
+        estoque:1
+      },
+      {
+        cat:"3d",
+        nome:"Escultura Anão Caçador com Urso WoW 3D Pintada — Pequeno",
+        de:"R$ 75,00",
+        por:"R$ 55,00",
+        imgs:["https://vitrineencantada3d.vercel.app/IMG-20261217-WA6816.jpg","https://vitrineencantada3d.vercel.app/IMG-20261217-WA7778.jpg"],
+        desc:"• Escultura Anão Caçador com Urso — Classic WOW, da capa clássica de 2004\n• Impressão 3D em PETG resistente (46g)\n• Pintura manual artesanal com acabamento dourado\n• Tamanho: 7 cm de altura x 9 cm de largura\n• Estoque: 1 unidade — Última em estoque!\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de impressão e pintura + transporte.",
+        link:"",
+        ml:"",
+        pedirLinkML:true,
+        tamanho:"7 cm de altura x 9 cm de largura",
+        estoque:1
+      },
+      {
+        cat:"3d",
+        nome:"Mini Jesus Estilo Amigurumi (Crochê 3D)",
+        de:"R$ 45,00",
+        por:"R$ 35,00",
+        imgs:["https://vitrineencantada3d.vercel.app/handy_1796130570033.jpg"],
+        desc:"• Impressão 3D multicolorida com textura realista de crochê/amigurumi\n• Peça delicada ideal para decoração, mesa ou presente especial\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de produção + transporte.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Chaveiro Mini Game Retrô",
+        de:"R$ 20,00",
+        por:"R$ 15,00",
+        imgs:["https://vitrineencantada3d.vercel.app/IMG_20261201_094839961.jpg"],
+        desc:"• Chaveiro impresso em 3D multicolorido\n• Acabamento detalhado estilo console portátil clássico\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de produção + transporte.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Soot Sprites — Studio Ghibli",
+        de:"",
+        por:"R$ 25,00",
+        imgs:["https://vitrineencantada3d.vercel.app/soot-sprites.jpg"],
+        desc:"• Criaturinhas fofas e cheias de fuligem, diretamente do Studio Ghibli\n• Impressão 3D pra morar na sua estante\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"T-Rex Esqueleto",
+        de:"",
+        por:"R$ 45,00",
+        imgs:["https://vitrineencantada3d.vercel.app/trex-esqueleto.jpg"],
+        desc:"• Extinto, mas cheio de estilo\n• T-Rex esqueleto em impressão 3D\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Incensário Alien",
+        de:"",
+        por:"R$ 35,00",
+        imgs:["https://vitrineencantada3d.vercel.app/incensario-alien.jpg"],
+        desc:"• Ele veio em paz... e pra relaxar\n• Incensário alien em impressão 3D\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Par de Quadros de Flores Vazados",
+        de:"",
+        por:"R$ 49,00",
+        imgs:["https://vitrineencantada3d.vercel.app/quadros-flores.jpg"],
+        desc:"• Delicadeza pra sua parede\n• Par de quadros de flores vazados em impressão 3D\n• 23 cm de altura e 2 mm de espessura\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"natal",
+        nome:"Papai Noel — Decoração de Natal",
+        de:"",
+        por:"R$ 35,00",
+        imgs:["https://vitrineencantada3d.vercel.app/papai-noel.jpg"],
+        desc:"• HO HO HO\n• Decoração de Natal em impressão 3D, com carinha feita à mão\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• Kit Papai Noel + Reninha: R$ 59,00",
+        link:""
+      },
+      {
+        cat:"natal",
+        nome:"Reninha — Decoração de Natal",
+        de:"",
+        por:"R$ 35,00",
+        imgs:["https://vitrineencantada3d.vercel.app/reninha.jpg"],
+        desc:"• Uma reninha pra chamar de sua\n• Decoração de Natal em impressão 3D, com carinha feita à mão\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• Kit Papai Noel + Reninha: R$ 59,00",
+        link:""
+      },
+      {
+        cat:"natal",
+        nome:"Estrela do Mario — Topo de Árvore",
+        de:"",
+        por:"R$ 29,00",
+        imgs:["https://vitrineencantada3d.vercel.app/estrela-mario.jpg"],
+        desc:"• A estrela que faltava no topo da sua árvore\n• Estrela do Mario em impressão 3D, pintada à mão\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"natal",
+        nome:"Bola de Natal Pomo de Ouro — Harry Potter",
+        de:"",
+        por:"R$ 19,00",
+        imgs:["https://vitrineencantada3d.vercel.app/bola-pomo-ouro.jpg"],
+        desc:"• Sua árvore, suas regras\n• Bola de Natal pomo de ouro em impressão 3D\n• Pra quem vive esperando a carta de Hogwarts\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• Kit com as 3 bolas de Natal: R$ 49,00",
+        link:""
+      },
+      {
+        cat:"natal",
+        nome:"Bola de Natal Bob-omb — Mario",
+        de:"",
+        por:"R$ 19,00",
+        imgs:["https://vitrineencantada3d.vercel.app/bola-bobomb.jpg"],
+        desc:"• Sua árvore, suas regras\n• Bola de Natal Bob-omb em impressão 3D\n• Direto do mundo do Mario pra sua árvore\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• Kit com as 3 bolas de Natal: R$ 49,00",
+        link:""
+      },
+      {
+        cat:"natal",
+        nome:"Bola de Natal Estrela da Morte — Star Wars",
+        de:"",
+        por:"R$ 19,00",
+        imgs:["https://vitrineencantada3d.vercel.app/bola-estrela-morte.jpg"],
+        desc:"• Sua árvore, suas regras\n• Bola de Natal da Estrela da Morte em impressão 3D\n• Pra um Natal de outra galáxia\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• Kit com as 3 bolas de Natal: R$ 49,00",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Chaveiros Geek — Gomu Gomu, Tordo, D20, Leão da Aliança e Salsicha",
+        de:"",
+        por:"R$ 15,00 cada",
+        imgs:["https://vitrineencantada3d.vercel.app/chaveiros.jpg"],
+        desc:"• Chaveiros em impressão 3D: Gomu Gomu, tordo, D20, leão da Aliança e cachorrinho salsicha articulado\n• Escolhe seu favorito\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• R$ 15,00 cada • Kit com 3 chaveiros: R$ 39,00",
+        link:""
+      },
+      {
+        cat:"shopee",
+        nome:"Mini Game Portátil R36S Retrô",
+        de:"",
+        por:"Conferir oferta na Shopee",
+        imgs:["https://vitrineencantada3d.vercel.app/17yw4sg-11134201-7rffj-m3b1h2theljx0b.jpg","https://vitrineencantada3d.vercel.app/pwdcasg-11134201-7rfey-m3b1gsewmr6vb3.jpg","https://vitrineencantada3d.vercel.app/3la4fsg-11134201-7rfgp-m3b1goe2inog33.jpg"],
+        desc:"• Processador RK3326 (1,5 GHz / 64 bits) para clássicos 2D e 3D\n• Duplo joystick analógico + botões traseiros L1/L2/R1/R2\n• Bateria de 3500 mAh (até 6 horas de jogo)\n• Compra segura com entrega oficial pela Shopee.",
+        link:"https://s.shopee.com.br/5qAAxjwgQK"
+      },
+      {
+        cat:"shopee",
+        nome:"Achadinho Especial da Vitrine",
+        de:"",
+        por:"Conferir oferta na Shopee",
+        imgs:["https://vitrineencantada3d.vercel.app/no_markReactNative-snapshot-image.png","https://vitrineencantada3d.vercel.app/no_markReactNative-snapshot-image_0.png","https://vitrineencantada3d.vercel.app/no_markReactNative-snapshot-image_1.png"],
+        desc:"• Item selecionado com ótimo custo-benefício\n• Confira fotos reais e detalhes na galeria\n• Compra segura com entrega oficial pela Shopee.",
+        link:"https://s.shopee.com.br/4VenOr2aPq"
+      }
+    ];
+    let sel=null,idxF=0,modoEntrega="local";
+
+    document.getElementById("banner-tag").textContent=BANNER.tag;
+    document.getElementById("banner-tit").textContent=BANNER.titulo;
+    document.getElementById("banner-sub").textContent=BANNER.subtitulo;
+    document.getElementById("banner-btn").textContent=BANNER.botao;
+    document.getElementById("banner-link").href=BANNER.link;
+    document.getElementById("ideia-link").href="https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim pela Vitrine Encantada 3D e tenho uma ideia personalizada para imprimir em 3D!");
+    document.getElementById("cachaca-link").href="https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim pela Vitrine Encantada 3D e fiquei interessado na Zêu Cachaça Artesanal!");
+
+    function zapUrl(i,extra=""){
+      return i.link||"https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim pela Vitrine Encantada 3D e tenho interesse em: "+i.nome+" ("+i.por+")"+extra);
+    }
+
+    // WhatsApp pedindo o link do Mercado Livre (usado pela peça pequena, que ainda não tem link publicado)
+    function zapPedirLinkML(i){
+      return "https://wa.me/"+ZAP+"?text="+encodeURIComponent("Olá! Vim pela Vitrine Encantada 3D e tenho interesse em: "+i.nome+" ("+i.por+"). Poderia me mandar o link do Mercado Livre para comprar?");
+    }
+
+    function render(f){
+      const g=document.getElementById("grade");g.innerHTML="";
+      itens.forEach((i,x)=>{
+        if(f!=="todos"&&i.cat!==f)return;
+        const sh=i.cat==="shopee";
+        const pr=i.de?'<span class="text-xs text-stone-400 line-through block">De '+i.de+'</span><span class="text-emerald-400 font-bold text-xl">Por '+i.por+'</span>':'<span class="text-amber-400 font-bold text-lg">'+i.por+'</span>';
+        const fotosTag=i.imgs.length>1?'<span class="absolute bottom-2 right-2 text-xs bg-stone-950/90 text-amber-200 px-2 py-0.5 rounded border border-stone-600">📷 +'+ (i.imgs.length-1) +'</span>':'';
+        const prazoTag=sh?'':'<p class="text-[11px] text-amber-300/80 mt-2">⏳ Sob encomenda (prazo inclui produção + envio)</p>';
+        const infoTag=i.tamanho?'<p class="text-[11px] text-amber-200/90 mt-1">📏 '+i.tamanho+'</p>':'';
+        const estoqueTag=i.estoque===1?'<p class="text-[11px] text-red-300 font-bold mt-1">⚠️ Última em estoque! (1 unidade)</p>':'';
+        g.innerHTML+='<div class="pedra rounded-xl overflow-hidden flex flex-col justify-between"><div><div onclick="abrir('+x+')" class="relative h-52 bg-stone-950 border-b-4 border-stone-700 cursor-pointer"><img src="'+i.imgs[0]+'" class="w-full h-full object-cover"><span class="taverna absolute top-3 left-3 text-xs font-bold px-2 py-1 rounded bg-stone-950/90 text-amber-300 border border-stone-600">'+(sh?"Shopee":"Forja 3D")+'</span>'+(i.de?'<span class="taverna absolute top-3 right-3 text-xs font-bold px-2 py-1 rounded bg-emerald-700 border border-emerald-400">OFERTA</span>':'')+fotosTag+'</div><div class="p-4"><h2 class="taverna font-bold text-lg text-amber-50">'+i.nome+'</h2><div class="mt-2 bg-stone-950/60 px-3 py-2 rounded border border-stone-700">'+pr+'</div>'+infoTag+estoqueTag+prazoTag+'</div></div><div class="p-4 pt-0 flex flex-col gap-2"><button type="button" onclick="abrir('+x+')" class="taverna w-full py-2 rounded-lg font-bold text-xs bg-stone-800 text-amber-200 border-2 border-stone-600">'+(sh?"🔍 Veja mais fotos e detalhes":"🔍 Veja mais / Calcular Frete")+'</button> '+(sh
+            ? '<a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 bg-orange-700 border-orange-400">Ver na Shopee</a>'
+            : i.ml
+              ? '<a href="'+i.ml+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 bg-[#3483fa] border-blue-300">🛒 Comprar no Mercado Livre</a><a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2 rounded-lg font-bold text-xs text-white border-2 bg-emerald-700 border-emerald-400">Encomendar no WhatsApp</a>'
+              : i.pedirLinkML
+                ? '<a href="'+zapPedirLinkML(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 bg-[#3483fa] border-blue-300">🛒 Mercado Livre — pedir link no WhatsApp</a><a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2 rounded-lg font-bold text-xs text-white border-2 bg-emerald-700 border-emerald-400">Encomendar no WhatsApp</a>'
+              : '<a href="'+zapUrl(i)+'" target="_blank" class="taverna block w-full text-center py-2.5 rounded-lg font-bold text-xs text-white border-2 bg-emerald-700 border-emerald-400">Encomendar no WhatsApp</a>'
+          )+'</div></div>';
+      });
+    }
+
+    function filtrar(c){
+      ["todos","3d","natal","shopee"].forEach(k=>document.getElementById("btn-"+k).className=k===c?"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border-2 border-amber-300 shadow":"taverna px-4 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-200 border-2 border-amber-800 shadow");
+      render(c);
+    }
+
+    function abrir(x){
+      sel=itens[x];idxF=0;const sh=sel.cat==="shopee";
+      document.getElementById("m-tit").textContent=sel.nome;
+      document.getElementById("m-desc").textContent=sel.desc;
+      document.getElementById("m-pre").innerHTML=sel.de?'<span class="text-xs text-stone-400 line-through mr-2">De '+sel.de+'</span><span class="text-emerald-400 font-bold text-2xl">Por '+sel.por+'</span>':'<span class="text-amber-400 font-bold text-xl">'+sel.por+'</span>';
+      document.getElementById("box-frete").classList.toggle("hidden",sh);
+      document.getElementById("input-cep").value="";
+      setEntrega("local");
+      verFoto();
+      document.getElementById("modal").classList.remove("hidden");
+    }
+
+    function setEntrega(tipo){
+      modoEntrega=tipo;
+      const isC=tipo==="correios";
+      document.getElementById("opt-local").className=isC?"py-2 px-2 rounded text-xs font-bold border border-stone-600 bg-stone-800 text-stone-300":"py-2 px-2 rounded text-xs font-bold border border-amber-400 bg-amber-700 text-white";
+      document.getElementById("opt-correios").className=isC?"py-2 px-2 rounded text-xs font-bold border border-amber-400 bg-amber-700 text-white":"py-2 px-2 rounded text-xs font-bold border border-stone-600 bg-stone-800 text-stone-300";
+      document.getElementById("area-cep").classList.toggle("hidden",!isC);
+      atualizarLinkModal();
+    }
+
+    function atualizarLinkModal(){
+      const sh=sel.cat==="shopee";
+      const b=document.getElementById("m-btn");
+      const b2=document.getElementById("m-btn2");
+      b2.classList.add("hidden");
+      if(sh){
+        b.href=sel.link;
+        b.textContent="Comprar na Shopee";
+        b.className="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 bg-orange-700 border-orange-400";
+        return;
+      }
+      const cep=document.getElementById("input-cep").value.trim();
+      const extra=modoEntrega==="correios"
+        ?(cep?" | Entrega: Envio para o CEP "+cep:" | Entrega: Preciso cotar frete para envio")
+        :" | Entrega: Retirada / Rio de Janeiro";
+      if(sel.ml){
+        // Escultura grande: Mercado Livre é o botão principal; WhatsApp fica como secundário.
+        b.href=sel.ml;
+        b.textContent="🛒 Comprar no Mercado Livre";
+        b.className="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 bg-[#3483fa] border-blue-300";
+        b2.href=zapUrl(sel,extra);
+        b2.textContent=modoEntrega==="correios"?"Cotar Frete e Pedir no WhatsApp":"Encomendar no WhatsApp";
+        b2.className="taverna block w-full text-center py-2.5 px-4 rounded-lg font-bold text-xs mt-2 text-white border-2 bg-emerald-700 border-emerald-400";
+        b2.classList.remove("hidden");
+        return;
+      }
+      if(sel.pedirLinkML){
+        // Escultura pequena: ainda sem link do Mercado Livre publicado — o botão pede o link no WhatsApp.
+        b.href=zapPedirLinkML(sel);
+        b.textContent="🛒 Mercado Livre — pedir link no WhatsApp";
+        b.className="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 bg-[#3483fa] border-blue-300";
+        b2.href=zapUrl(sel,extra);
+        b2.textContent=modoEntrega==="correios"?"Cotar Frete e Pedir no WhatsApp":"Encomendar no WhatsApp";
+        b2.className="taverna block w-full text-center py-2.5 px-4 rounded-lg font-bold text-xs mt-2 text-white border-2 bg-emerald-700 border-emerald-400";
+        b2.classList.remove("hidden");
+        return;
+      }
+      b.href=zapUrl(sel,extra);
+      b.textContent=modoEntrega==="correios"?"Cotar Frete e Pedir no WhatsApp":"Encomendar no WhatsApp";
+      b.className="taverna block w-full text-center py-3 px-4 rounded-lg font-bold text-sm mt-4 text-white border-2 bg-emerald-700 border-emerald-400";
+    }
+
+    function verFoto(){
+      const t=sel.imgs.length;document.getElementById("m-img").src=sel.imgs[idxF];
+      document.getElementById("m-prev").classList.toggle("hidden",t<=1);
+      document.getElementById("m-next").classList.toggle("hidden",t<=1);
+      const c=document.getElementById("m-cont");c.classList.toggle("hidden",t<=1);c.textContent=(idxF+1)+" / "+t;
+    }
+    function foto(d){idxF=(idxF+d+sel.imgs.length)%sel.imgs.length;verFoto()}
+    function fechar(){document.getElementById("modal").classList.add("hidden")}
+    render("todos");
+  </script>
+</body>
+</html>
