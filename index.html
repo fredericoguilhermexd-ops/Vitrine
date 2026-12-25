@@ -97,61 +97,17 @@
     @keyframes abertura-sub{from{opacity:0;transform:translateY(10px)}to{opacity:.95;transform:none}}
     @keyframes faisca-sobe{0%{opacity:0;transform:translate3d(0,0,0) scale(.7)}18%{opacity:1}82%{opacity:.9}100%{opacity:0;transform:translate3d(var(--deriva,18px),-72vh,0) scale(1.15)}}
     @media (prefers-reduced-motion:reduce){.abertura-nome,.abertura-sub,.faisca{animation:none}.abertura-sub{opacity:.95}}
-
-    /* START simbiose: botao vivo que sente e puxa a seta do mouse (antes de entrar) */
-    body.start-lock{overflow:hidden}
-    #abertura{cursor:none}
-    .sim-hint{color:#fef3c7;opacity:.55;font-size:14px;letter-spacing:.04em;margin:26px 0 0;pointer-events:none}
-    .sim-stage{position:relative;width:min(560px,92vw);height:300px;display:grid;place-items:center}
-    svg.sim-goo{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-    .sim-btn{position:relative;z-index:3;border:0;cursor:none;white-space:nowrap;padding:20px 38px;font-size:21px;font-weight:700;color:#14141a;background:#fff;border-radius:999px;will-change:transform,border-radius;box-shadow:0 10px 34px rgba(0,0,0,.45);font-family:Arial,Helvetica,sans-serif}
-    .sim-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:4px}
-    .sim-btn .sim-label{position:relative;z-index:2;display:inline-flex;gap:10px;align-items:center;pointer-events:none}
-    .sim-btn .sim-fill{position:absolute;inset:0;border-radius:inherit;opacity:0;pointer-events:none;background:linear-gradient(120deg,#8b5cf6,#ec4899,#f59e0b)}
-    .sim-btn .sim-arrow{display:inline-block;font-style:normal}
-    .sim-cursor{position:fixed;left:0;top:0;z-index:70;pointer-events:none;will-change:transform;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-    @media (hover:none){#abertura,.sim-btn{cursor:pointer}.sim-cursor{display:none}.sim-hint{display:none}}
-    @media (prefers-reduced-motion:reduce){.sim-btn{will-change:auto}}
   </style>
 </head>
 <body class="text-amber-50 min-h-screen flex flex-col justify-between">
-<div id="abertura" aria-label="Tela inicial da Vitrine Encantada 3D">
+<div id="abertura" role="button" aria-label="Entrar na Vitrine Encantada 3D" title="Toque para entrar">
   <p class="abertura-nome">Vitrine Encantada 3D</p>
   <p class="abertura-sub">Peças impressas e pintadas à mão, uma por uma</p>
-  <p class="sim-hint">aproxime o mouse devagar… o botão sente a seta e puxa ela pra dentro dele</p>
-  <div class="sim-stage" id="simStage">
-    <svg class="sim-goo" aria-hidden="true">
-      <defs>
-        <filter id="simGoo">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
-          <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/>
-        </filter>
-        <linearGradient id="simGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#ec4899"/><stop offset="1" stop-color="#f59e0b"/>
-        </linearGradient>
-      </defs>
-      <g filter="url(#simGoo)" fill="url(#simGrad)">
-        <circle id="simBlobBtn" r="0"/><circle id="simBlob1" r="0"/><circle id="simBlob2" r="0"/><circle id="simBlobCursor" r="0"/>
-      </g>
-    </svg>
-    <button class="sim-btn" id="simBtn" type="button" aria-label="Entrar na Vitrine Encantada 3D">
-      <span class="sim-fill" id="simFill"></span>
-      <span class="sim-label">Entrar na Vitrine <i class="sim-arrow" id="simArrow">→</i></span>
-    </button>
-  </div>
-</div>
-<div class="sim-cursor" id="simCursor" aria-hidden="true">
-  <svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L9 21 Z" fill="#fff" stroke="#14141a" stroke-width="1.6" stroke-linejoin="round"/></svg>
 </div>
 <script>
 (function(){
   var a=document.getElementById('abertura');
   if(!a)return;
-  var btn=document.getElementById('simBtn'), fill=document.getElementById('simFill'),
-      arrow=document.getElementById('simArrow'), cursor=document.getElementById('simCursor'),
-      stage=document.getElementById('simStage');
-  var blobs=['simBlobBtn','simBlob1','simBlob2','simBlobCursor'].map(function(id){return document.getElementById(id)});
-  document.body.classList.add('start-lock');
   var saiu=false;
   var calmo=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!calmo){
@@ -168,59 +124,15 @@
       a.appendChild(f);
     }
   }
-  /* START: so entra clicando/tocando no botao (nao sai sozinho) */
   function sair(){
     if(saiu)return;
     saiu=true;
     a.classList.add('saindo');
-    if(cursor)cursor.remove();
-    document.body.classList.remove('start-lock');
     setTimeout(function(){if(a.parentNode)a.remove()},780);
   }
-  btn.addEventListener('click',sair);
-
-  /* SIMBIOSE: o botao sente a seta, e atraido pra ela e puxa a seta pra dentro dele.
-     Nenhum site move a seta real do sistema: escondemos a real (cursor:none no
-     start) e desenhamos uma igual, que e a puxada. Ao entrar, tudo volta ao normal. */
-  var mouse={x:innerWidth/2,y:innerHeight/2-220};
-  var ghost={x:mouse.x,y:mouse.y};
-  var pos={x:0,y:0}, vel={x:0,y:0};
-  var RADIUS=300;
-  addEventListener('mousemove',function(e){mouse.x=e.clientX;mouse.y=e.clientY});
-  addEventListener('touchmove',function(e){var t=e.touches[0];mouse.x=t.clientX;mouse.y=t.clientY},{passive:true});
-  function frame(){
-    if(saiu)return;
-    var r=btn.getBoundingClientRect(), s=stage.getBoundingClientRect();
-    var cx=r.left+r.width/2-pos.x, cy=r.top+r.height/2-pos.y;
-    var dx=mouse.x-cx, dy=mouse.y-cy, dist=Math.hypot(dx,dy)||1;
-    var pull=Math.max(0,1-dist/RADIUS);
-    var strength=calmo?0:pull*pull*(3-2*pull);
-    var tx=dx*0.38*strength, ty=dy*0.38*strength;
-    vel.x+=(tx-pos.x)*0.11; vel.y+=(ty-pos.y)*0.11;
-    vel.x*=0.78; vel.y*=0.78; pos.x+=vel.x; pos.y+=vel.y;
-    var ang=Math.atan2(dy,dx), stretch=1+0.20*strength, squash=1-0.09*strength;
-    btn.style.transform='translate('+pos.x+'px,'+pos.y+'px) rotate('+ang+'rad) scale('+stretch+','+squash+') rotate('+(-ang)+'rad)';
-    var wob=14*strength*Math.sin(performance.now()/130);
-    btn.style.borderRadius='999px 999px 999px 999px / '+(46+wob)+'px '+(46-wob)+'px '+(46+wob)+'px '+(46-wob)+'px';
-    fill.style.opacity=strength.toFixed(3);
-    btn.style.color=strength>0.45?'#fff':'#14141a';
-    arrow.style.transform='translateX('+(7*strength)+'px) rotate('+(-45*strength)+'deg)';
-    var bcx=cx+pos.x, bcy=cy+pos.y;
-    var gx=mouse.x+(bcx-mouse.x)*0.45*strength;
-    var gy=mouse.y+(bcy-mouse.y)*0.45*strength;
-    ghost.x+=(gx-ghost.x)*0.22; ghost.y+=(gy-ghost.y)*0.22;
-    var tilt=Math.atan2(bcy-ghost.y,bcx-ghost.x)*strength*0.35;
-    if(cursor)cursor.style.transform='translate('+(ghost.x-3)+'px,'+(ghost.y-2)+'px) rotate('+tilt+'rad) scale('+(1-0.25*strength)+')';
-    var pts=[[bcx,bcy,58],[bcx+(ghost.x-bcx)*0.38,bcy+(ghost.y-bcy)*0.38,30],
-             [bcx+(ghost.x-bcx)*0.68,bcy+(ghost.y-bcy)*0.68,20],[ghost.x+8,ghost.y+10,15]];
-    blobs.forEach(function(c,i){
-      c.setAttribute('cx',(pts[i][0]-s.left).toFixed(1));
-      c.setAttribute('cy',(pts[i][1]-s.top).toFixed(1));
-      c.setAttribute('r',(pts[i][2]*strength).toFixed(1));
-    });
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+  a.addEventListener('click',sair);
+  a.addEventListener('touchstart',sair,{passive:true});
+  setTimeout(sair,calmo?650:1450);
 })();
 </script>
 
@@ -242,7 +154,7 @@
         <a href="#grade" style="background:#b45309;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none">Ver peças e encomendar</a>
         <a href="https://www.instagram.com/vitrine.encantada3d" target="_blank" style="border:2px solid #b45309;color:#fcd34d;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none">Instagram da loja</a>
       </div>
-      <p style="margin-top:14px;background:#7f1d1d;color:#fef3c7;border:2px solid #f59e0b;border-radius:10px;padding:10px 14px;font-weight:800">🎄 Encomendas de Natal até 22/12 — peça a sua no WhatsApp!</p>
+      <p style="margin-top:14px;background:#7f1d1d;color:#fef3c7;border:2px solid #f59e0b;border-radius:10px;padding:10px 14px;font-weight:800">🎄 Peças de Natal sob encomenda — peça a sua no WhatsApp!</p>
 
       </div>
       <div class="flex flex-wrap justify-center gap-2 mt-6">
@@ -393,7 +305,7 @@
         nome:"Réplica da Estátua WoW Forever — Anão Caçador e Urso, Pintada à Mão (Grande)",
         de:"R$ 105,00",
         por:"R$ 85,00",
-        imgs:["https://vitrineencantada3d.vercel.app/IMG-20261217-WA0882.jpg","https://vitrineencantada3d.vercel.app/IMG-20261217-WA4523.jpg"],
+        imgs:["IMG-20261217-WA0882.jpg","IMG-20261217-WA4523.jpg"],
         desc:"• Réplica artesanal da estátua oficial da Collector\u0027s Edition do WoW Forever: o anão caçador com rifle ao lado do urso fiel, das montanhas nevadas de Dun Morogh, cena da cinemática clássica de 2004\n• A oficial tem 20,2 cm, acabamento bronze e custa cerca de US$ 141,75 lá fora; esta é impressa em 3D e pintada à mão aqui no Brasil\n• Peça robusta impressa em PETG de alta resistência (142g)\n• Pintura artesanal detalhada, acabamento dourado\n• Tamanho: 13 cm de altura x 14 cm de largura\n• Estoque: 1 unidade — Última em estoque!\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de impressão e pintura + transporte.",
         link:"",
         ml:"https://produto.mercadolivre.com.br/MLB-5680150227-escultura-ano-cacador-urso-wow-3d-pintada-dourado-_JM",
@@ -405,7 +317,7 @@
         nome:"Escultura Anão Caçador com Urso WoW 3D Pintada — Pequeno",
         de:"R$ 75,00",
         por:"R$ 55,00",
-        imgs:["https://vitrineencantada3d.vercel.app/IMG-20261217-WA6816.jpg","https://vitrineencantada3d.vercel.app/IMG-20261217-WA7778.jpg"],
+        imgs:["IMG-20261217-WA6816.jpg","IMG-20261217-WA7778.jpg"],
         desc:"• Escultura Anão Caçador com Urso — Classic WOW, da capa clássica de 2004\n• Impressão 3D em PETG resistente (46g)\n• Pintura manual artesanal com acabamento dourado\n• Tamanho: 7 cm de altura x 9 cm de largura\n• Estoque: 1 unidade — Última em estoque!\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de impressão e pintura + transporte.",
         link:"",
         ml:"",
@@ -418,7 +330,7 @@
         nome:"Mini Jesus Estilo Amigurumi (Crochê 3D)",
         de:"R$ 45,00",
         por:"R$ 35,00",
-        imgs:["https://vitrineencantada3d.vercel.app/handy_1796130570033.jpg"],
+        imgs:["handy_1796130570033.jpg"],
         desc:"• Impressão 3D multicolorida com textura realista de crochê/amigurumi\n• Peça delicada ideal para decoração, mesa ou presente especial\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de produção + transporte.",
         link:""
       },
@@ -427,7 +339,7 @@
         nome:"Chaveiro Mini Game Retrô",
         de:"R$ 20,00",
         por:"R$ 15,00",
-        imgs:["https://vitrineencantada3d.vercel.app/IMG_20261201_094839961.jpg"],
+        imgs:["chaveiro-gameboy.jpg","IMG_20261201_094839961.jpg"],
         desc:"• Chaveiro impresso em 3D multicolorido\n• Acabamento detalhado estilo console portátil clássico\n• ⏳ Produção sob encomenda: o prazo de entrega inclui o tempo de produção + transporte.",
         link:""
       },
@@ -436,7 +348,7 @@
         nome:"Soot Sprites — Studio Ghibli",
         de:"",
         por:"R$ 25,00",
-        imgs:["https://vitrineencantada3d.vercel.app/soot-sprites.jpg"],
+        imgs:["soot-sprites.jpg"],
         desc:"• Criaturinhas fofas e cheias de fuligem, diretamente do Studio Ghibli\n• Impressão 3D pra morar na sua estante\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
         link:""
       },
@@ -445,7 +357,7 @@
         nome:"T-Rex Esqueleto",
         de:"",
         por:"R$ 45,00",
-        imgs:["https://vitrineencantada3d.vercel.app/trex-esqueleto.jpg"],
+        imgs:["trex-esqueleto.jpg"],
         desc:"• Extinto, mas cheio de estilo\n• T-Rex esqueleto em impressão 3D\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
         link:""
       },
@@ -454,7 +366,7 @@
         nome:"Incensário Alien",
         de:"",
         por:"R$ 35,00",
-        imgs:["https://vitrineencantada3d.vercel.app/incensario-alien.jpg"],
+        imgs:["incensario-alien.jpg"],
         desc:"• Ele veio em paz... e pra relaxar\n• Incensário alien em impressão 3D\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
         link:""
       },
@@ -463,7 +375,7 @@
         nome:"Par de Quadros de Flores Vazados",
         de:"",
         por:"R$ 49,00",
-        imgs:["https://vitrineencantada3d.vercel.app/quadros-flores.jpg"],
+        imgs:["quadros-flores.jpg"],
         desc:"• Delicadeza pra sua parede\n• Par de quadros de flores vazados em impressão 3D\n• 23 cm de altura e 2 mm de espessura\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
         link:""
       },
@@ -472,7 +384,7 @@
         nome:"Papai Noel — Decoração de Natal",
         de:"",
         por:"R$ 35,00",
-        imgs:["https://vitrineencantada3d.vercel.app/papai-noel.jpg"],
+        imgs:["papai-noel.jpg"],
         desc:"• HO HO HO\n• Decoração de Natal em impressão 3D, com carinha feita à mão\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• Kit Papai Noel + Reninha: R$ 59,00",
         link:""
       },
@@ -481,7 +393,7 @@
         nome:"Reninha — Decoração de Natal",
         de:"",
         por:"R$ 35,00",
-        imgs:["https://vitrineencantada3d.vercel.app/reninha.jpg"],
+        imgs:["reninha.jpg"],
         desc:"• Uma reninha pra chamar de sua\n• Decoração de Natal em impressão 3D, com carinha feita à mão\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• Kit Papai Noel + Reninha: R$ 59,00",
         link:""
       },
@@ -490,7 +402,7 @@
         nome:"Estrela do Mario — Topo de Árvore",
         de:"",
         por:"R$ 29,00",
-        imgs:["https://vitrineencantada3d.vercel.app/estrela-mario.jpg"],
+        imgs:["estrela-mario.jpg"],
         desc:"• A estrela que faltava no topo da sua árvore\n• Estrela do Mario em impressão 3D, pintada à mão\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
         link:""
       },
@@ -499,7 +411,7 @@
         nome:"Bola de Natal Pomo de Ouro — Harry Potter",
         de:"",
         por:"R$ 19,00",
-        imgs:["https://vitrineencantada3d.vercel.app/bola-pomo-ouro.jpg"],
+        imgs:["bola-pomo-ouro.jpg"],
         desc:"• Sua árvore, suas regras\n• Bola de Natal pomo de ouro em impressão 3D\n• Pra quem vive esperando a carta de Hogwarts\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• Kit com as 3 bolas de Natal: R$ 49,00",
         link:""
       },
@@ -508,7 +420,7 @@
         nome:"Bola de Natal Bob-omb — Mario",
         de:"",
         por:"R$ 19,00",
-        imgs:["https://vitrineencantada3d.vercel.app/bola-bobomb.jpg"],
+        imgs:["bola-bobomb.jpg"],
         desc:"• Sua árvore, suas regras\n• Bola de Natal Bob-omb em impressão 3D\n• Direto do mundo do Mario pra sua árvore\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• Kit com as 3 bolas de Natal: R$ 49,00",
         link:""
       },
@@ -517,7 +429,7 @@
         nome:"Bola de Natal Estrela da Morte — Star Wars",
         de:"",
         por:"R$ 19,00",
-        imgs:["https://vitrineencantada3d.vercel.app/bola-estrela-morte.jpg"],
+        imgs:["bola-estrela-morte.jpg"],
         desc:"• Sua árvore, suas regras\n• Bola de Natal da Estrela da Morte em impressão 3D\n• Pra um Natal de outra galáxia\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• Kit com as 3 bolas de Natal: R$ 49,00",
         link:""
       },
@@ -526,8 +438,89 @@
         nome:"Chaveiros Geek — Gomu Gomu, Tordo, D20, Leão da Aliança e Salsicha",
         de:"",
         por:"R$ 15,00 cada",
-        imgs:["https://vitrineencantada3d.vercel.app/chaveiros.jpg"],
+        imgs:["chaveiros.jpg","chaveiro-horda.jpg","chaveiro-leao-alianca.jpg","chaveiro-d20.jpg","chaveiro-tordo.jpg"],
         desc:"• Chaveiros em impressão 3D: Gomu Gomu, tordo, D20, leão da Aliança e cachorrinho salsicha articulado\n• Escolhe seu favorito\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.\n• R$ 15,00 cada • Kit com 3 chaveiros: R$ 39,00",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Porta-Óculos Rosto — Suporte em Impressão 3D",
+        de:"",
+        por:"Preço no WhatsApp",
+        imgs:["porta-oculos.jpg"],
+        desc:"• Um rostinho pra seus óculos descansarem sem arranhar a lente\n• Suporte decorativo em impressão 3D, ótimo pra mesa de cabeceira ou escrivaninha\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"natal",
+        nome:"Grinch — Decoração de Natal",
+        de:"",
+        por:"Preço no WhatsApp",
+        imgs:["grinch.jpg"],
+        desc:"• Ele finge que odeia o Natal, mas adora uma estante\n• Decoração de Natal em impressão 3D, pra apoiar nos livros ou na parede\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"natal",
+        nome:"Brinco Árvore de Natal — Par em Impressão 3D",
+        de:"",
+        por:"Preço no WhatsApp",
+        imgs:["brinco-arvore-natal.jpg"],
+        desc:"• Natal até na orelha, sem pesar\n• Par de brincos de arvorezinha vazada em impressão 3D, leves e cheios de detalhe\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"natal",
+        nome:"Árvore de Natal de Gatinhos",
+        de:"",
+        por:"Preço no WhatsApp",
+        imgs:["arvore-gatinhos.jpg"],
+        desc:"• Uma árvore feita só de gatinhos empilhados, com estrela no topo\n• Decoração de Natal em impressão 3D, pintada à mão, um gatinho de cada cor\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"natal",
+        nome:"Porta-Guardanapo de Natal — Árvore Dourada",
+        de:"",
+        por:"Preço no WhatsApp",
+        imgs:["porta-guardanapo-natal.jpg"],
+        desc:"• A mesa da ceia merece esse charme\n• Porta-guardanapo de Natal em impressão 3D, pintado à mão\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Torre de Dados para RPG — Pintada à Mão",
+        de:"",
+        por:"Preço no WhatsApp",
+        imgs:["torre-dados-foto.jpg"],
+        desc:"• Torre de dados para RPG em impressão 3D, pintada à mão\n• Joga o dado no topo e ele sai pela portinha na base\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Camaleão Articulado — Pintado à Mão",
+        de:"",
+        por:"Preço no WhatsApp",
+        imgs:["camaleao-articulado.jpg"],
+        desc:"• Um olhão desses conquista qualquer um\n• Camaleão articulado em impressão 3D, pintado à mão — o rabinho mexe de verdade\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Anel de Leitura Gatinho",
+        de:"",
+        por:"Preço no WhatsApp",
+        imgs:["anel-leitura-gatinho.jpg"],
+        desc:"• Um gatinho pra segurar seu livro\n• Anel de leitura em impressão 3D: encaixa no polegar e mantém o livro aberto com uma mão só\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
+        link:""
+      },
+      {
+        cat:"3d",
+        nome:"Gato Articulado Preto — Patinhas Brancas",
+        de:"",
+        por:"Preço no WhatsApp",
+        imgs:["gato-articulado-preto.jpg","gato-articulado-preto-2.jpg"],
+        desc:"• Preguiça em forma de gato\n• Gato articulado em impressão 3D — o corpinho mexe de verdade\n• Entregas no Rio de Janeiro\n• ⏳ Produção sob encomenda.",
         link:""
       },
       {
@@ -535,7 +528,7 @@
         nome:"Mini Game Portátil R36S Retrô",
         de:"",
         por:"Conferir oferta na Shopee",
-        imgs:["https://vitrineencantada3d.vercel.app/17yw4sg-11134201-7rffj-m3b1h2theljx0b.jpg","https://vitrineencantada3d.vercel.app/pwdcasg-11134201-7rfey-m3b1gsewmr6vb3.jpg","https://vitrineencantada3d.vercel.app/3la4fsg-11134201-7rfgp-m3b1goe2inog33.jpg"],
+        imgs:["17yw4sg-11134201-7rffj-m3b1h2theljx0b.jpg","pwdcasg-11134201-7rfey-m3b1gsewmr6vb3.jpg","3la4fsg-11134201-7rfgp-m3b1goe2inog33.jpg"],
         desc:"• Processador RK3326 (1,5 GHz / 64 bits) para clássicos 2D e 3D\n• Duplo joystick analógico + botões traseiros L1/L2/R1/R2\n• Bateria de 3500 mAh (até 6 horas de jogo)\n• Compra segura com entrega oficial pela Shopee.",
         link:"https://s.shopee.com.br/5qAAxjwgQK"
       },
@@ -544,7 +537,7 @@
         nome:"Achadinho Especial da Vitrine",
         de:"",
         por:"Conferir oferta na Shopee",
-        imgs:["https://vitrineencantada3d.vercel.app/no_markReactNative-snapshot-image.png","https://vitrineencantada3d.vercel.app/no_markReactNative-snapshot-image_0.png","https://vitrineencantada3d.vercel.app/no_markReactNative-snapshot-image_1.png"],
+        imgs:["no_markReactNative-snapshot-image.png","no_markReactNative-snapshot-image_0.png","no_markReactNative-snapshot-image_1.png"],
         desc:"• Item selecionado com ótimo custo-benefício\n• Confira fotos reais e detalhes na galeria\n• Compra segura com entrega oficial pela Shopee.",
         link:"https://s.shopee.com.br/4VenOr2aPq"
       }
